@@ -13,16 +13,6 @@
 5. Rust 根据插件能力和启用状态选择插件，再调用对应 action。
 6. 插件需要网络时返回 `hostRequest`，由 Rust 代发请求，再用 `host_response` 把响应交回插件。
 
-相关代码位置：
-
-| 文件 | 职责 |
-| --- | --- |
-| `src/types/plugin.ts` | 前端插件类型定义 |
-| `src/services/plugins.ts` | 插件订阅、安装、卸载、启停、缓存读写 |
-| `src/services/pluginSearch.ts` | 搜索、歌词、播放源解析的前端入口 |
-| `src-tauri/src/plugins.rs` | Rust 插件命令、metadata 校验、搜索/播放/歌词结果整理 |
-| `src-tauri/src/workers/plugin.rs` | plugin worker、WASM ABI 调用、Host HTTP 权限边界 |
-
 ## 插件文件格式
 
 插件产物必须是 `.wasm` 文件，并导出以下 ABI：
@@ -97,16 +87,44 @@ type ApiResponse<T> = {
 
 ## 订阅格式
 
-订阅地址可以直接是一个 `.wasm` URL，也可以返回 JSON。
+订阅地址可以直接是一个 `.wasm` URL，也可以返回 JSON。官网商城推荐使用冗余展示字段的 `catalog.json`，这样商城列表可以先展示插件信息，安装或更新时再下载 `entry` 指向的 `.wasm` 并读取 metadata 校验。
 
-最小推荐 JSON：
+官网商城仓库建议让每个插件包自带 `dist`：
+
+```text
+mono-plugin-store/
+  catalog.json
+  yuanli-qq-music/
+    dist/
+      yuanli-qq.wasm
+      icon.png
+      screenshots/
+        1.png
+        2.png
+```
+
+推荐 JSON：
 
 ```json
 {
-  "name": "Mono WASM Plugins",
+  "schemaVersion": 1,
   "plugins": [
     {
-      "url": "https://example.com/plugins/example.wasm"
+      "id": "mono-native-wasm-yuanli-qq",
+      "name": "元力QQ",
+      "version": "1.0.0",
+      "kind": "music",
+      "runtime": "wasm",
+      "author": "Mono",
+      "description": "搜索并播放 QQ 音乐，支持多音质和多格式歌词。",
+      "updatedAt": "2026-07-23",
+      "capabilities": ["search", "play", "lyrics"],
+      "highlights": ["支持多音质播放", "返回多格式歌词", "可用于在线歌曲下载"],
+      "screenshots": [
+        "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/yuanli-qq-music/dist/screenshots/1.png"
+      ],
+      "permissions": ["network"],
+      "entry": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/yuanli-qq-music/dist/yuanli-qq.wasm"
     }
   ]
 }
@@ -116,7 +134,7 @@ type ApiResponse<T> = {
 
 ```json
 [
-  { "url": "https://example.com/plugins/example.wasm" }
+  { "entry": "https://example.com/plugins/example.wasm" }
 ]
 ```
 
@@ -124,10 +142,13 @@ type ApiResponse<T> = {
 
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
-| `url` | `url` 和 `entry` 二选一 | `.wasm` 地址。用于下载插件并读取 metadata。 |
-| `entry` | `url` 和 `entry` 二选一 | `.wasm` 地址。存在时作为实际运行入口。 |
+| `entry` | 是 | `.wasm` 地址。推荐使用可直接下载二进制的 raw URL。 |
+| `id/name/version/kind/runtime/author/description/updatedAt/capabilities/permissions` | 是 | 商城展示和筛选字段，应与 wasm metadata 保持一致。 |
+| `icon` | 否 | 插件图标 URL。缺失时前端使用默认类型图标。 |
+| `highlights` | 否 | 功能亮点数组。 |
+| `screenshots` | 否 | 效果图 URL 数组，Host 最多保留 5 张。 |
 
-注意：订阅里的 `id/name/version/author/kind/capabilities/permissions` 不是权威来源。当前安装和刷新 catalog 时，Rust 会读取 `.wasm` 的 `metadata`，以插件自己返回的字段为准。
+注意：`catalog.json` 用于商城展示和入口索引。安装或更新时，Rust 会下载 `entry` 指向的 `.wasm` 并读取 `metadata`，以插件本体返回的字段作为 installed manifest 的最终来源。
 
 ## Metadata
 
