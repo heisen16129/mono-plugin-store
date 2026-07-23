@@ -112,6 +112,54 @@
       "highlights": ["支持歌词搜索", "播放时补全歌词", "返回多格式歌词 metadata"],
       "permissions": ["network"],
       "entry": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/ayun-lyrics/dist/ayun-lyrics.wasm"
+    },
+    {
+      "id": "mono-wasm-theme-dark",
+      "name": "深色主题",
+      "version": "1.0.0",
+      "kind": "theme",
+      "runtime": "wasm",
+      "author": "Mono Player",
+      "description": "克制的深色主题，适合夜间播放和长时间使用。",
+      "icon": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-dark/dist/icon.svg",
+      "updatedAt": "2026-07-23",
+      "capabilities": ["theme"],
+      "highlights": ["深色界面", "低亮度面板", "夜间使用更舒适"],
+      "screenshots": ["https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-dark/dist/screenshots/1.svg"],
+      "permissions": [],
+      "entry": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-dark/dist/theme-dark.wasm"
+    },
+    {
+      "id": "mono-wasm-theme-gray-white",
+      "name": "灰白主题",
+      "version": "1.0.0",
+      "kind": "theme",
+      "runtime": "wasm",
+      "author": "Mono Player",
+      "description": "简洁的浅色灰白主题，适合日常本地音乐管理。",
+      "icon": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-gray-white/dist/icon.svg",
+      "updatedAt": "2026-07-23",
+      "capabilities": ["theme"],
+      "highlights": ["浅色界面", "低对比边框", "适合长时间使用"],
+      "screenshots": ["https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-gray-white/dist/screenshots/1.svg"],
+      "permissions": [],
+      "entry": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-gray-white/dist/theme-gray-white.wasm"
+    },
+    {
+      "id": "mono-wasm-theme-transparent",
+      "name": "透明主题",
+      "version": "1.0.0",
+      "kind": "theme",
+      "runtime": "wasm",
+      "author": "Mono Player",
+      "description": "透明玻璃风格主题，适合桌面歌词和轻量播放器界面。",
+      "icon": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-transparent/dist/icon.svg",
+      "updatedAt": "2026-07-23",
+      "capabilities": ["theme"],
+      "highlights": ["透明面板", "玻璃质感", "适合桌面歌词"],
+      "screenshots": ["https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-transparent/dist/screenshots/1.svg"],
+      "permissions": [],
+      "entry": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/theme-transparent/dist/theme-transparent.wasm"
     }
   ]
 }
