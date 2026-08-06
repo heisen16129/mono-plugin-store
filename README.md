@@ -247,6 +247,90 @@ Rust 不会替插件补默认能力或默认 `network` 权限。缺少必填字�
 
 Host 会强制拆 `ApiResponse`：`code !== 1` 会被当成插件调用失败，`code === 1` 时继续解析 `data`。
 
+
+## theme
+
+调用时机：安装或更新 `kind: "theme"` 且包含 `theme` 能力的 WASM 插件后。Host 会调用插件的 `theme` action，把返回值写入现有本地主题列表；安装时不会自动切换到该主题。
+
+入参：
+
+```json
+{
+  "action": "theme"
+}
+```
+
+返回值 `data`：
+
+```json
+{
+  "id": "custom:market-gray-white",
+  "name": "灰白主题",
+  "author": "Mono Player",
+  "variables": {
+    "--smw-bg-canvas": "#f4f5f7",
+    "--smw-bg-workspace": "#f8f9fb",
+    "--smw-bg-sidebar": "#ffffff"
+  },
+  "preview": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/themes/gray-white/dist/screenshots/1.png",
+  "background": null,
+  "backgroundOpacity": null
+}
+```
+
+字段说明：
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | 否 | 本地主题 ID。可以写 `custom:xxx`，也可以只写 `xxx`，Host 会补成 `custom:xxx`。缺省时使用插件 ID。 |
+| `name` | 否 | 主题显示名，缺省时使用插件名。 |
+| `author` | 否 | 主题作者，缺省时使用插件作者。 |
+| `variables` | 是 | CSS 变量字典，不能为空。变量名应使用现有 `--smw-*` 主题变量。 |
+| `preview` | 否 | 预览图 URL，可使用 catalog 中 dist 目录下的 raw 图片地址。 |
+| `background` | 否 | 应用背景图 URL。 |
+| `backgroundOpacity` | 否 | 背景图透明度，范围建议为 `0` 到 `1`。 |
+
+主题插件的 `metadata` 推荐这样写：
+
+```json
+{
+  "id": "mono-wasm-theme-gray-white",
+  "name": "灰白主题",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Mono Player",
+  "description": "简洁的浅色灰白主题。",
+  "updatedAt": "2026-07-23",
+  "capabilities": ["theme"],
+  "highlights": ["浅色界面", "低对比边框"],
+  "screenshots": ["https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/themes/gray-white/dist/screenshots/1.png"],
+  "permissions": []
+}
+```
+
+对应官网商城 `catalog.json` 里的条目可以写成：
+
+```json
+{
+  "id": "mono-wasm-theme-gray-white",
+  "name": "灰白主题",
+  "version": "1.0.0",
+  "kind": "theme",
+  "runtime": "wasm",
+  "author": "Mono Player",
+  "description": "简洁的浅色灰白主题，适合日常本地音乐管理。",
+  "updatedAt": "2026-07-23",
+  "capabilities": ["theme"],
+  "highlights": ["浅色界面", "低对比边框", "适合长时间使用"],
+  "permissions": [],
+  "icon": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/themes/gray-white/dist/icon.svg",
+  "screenshots": [
+    "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/themes/gray-white/dist/screenshots/1.svg"
+  ],
+  "entry": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/themes/gray-white/dist/theme-gray-white.wasm"
+}
+```
+
 ## search
 
 调用时机：用户在发现音乐或歌词面板输入关键词搜索。Host 会先筛选已启用且包含 `search` 能力的插件。

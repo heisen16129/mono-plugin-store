@@ -131,7 +131,7 @@ fn parse_search_response(request: &Value, body: &str) -> Value {
         .pointer("/req_1/data/meta/sum")
         .and_then(Value::as_u64)
         .unwrap_or(songs.len() as u64);
-    let tracks=songs.into_iter().map(|item|{let album=item.get("album").cloned().unwrap_or(Value::Null); let songmid=value_to_string(item.get("mid").or_else(||item.get("songmid"))); let albummid=value_to_string(item.get("albummid").or_else(||album.get("mid"))); let artist=item.get("singer").and_then(Value::as_array).map(|i|join_names(i)).unwrap_or_else(||"Unknown Artist".to_string()); let raw=json!({"id":item.get("id").or_else(||item.get("songid")).cloned().unwrap_or(Value::Null),"songmid":songmid,"title":item.get("title").or_else(||item.get("songname")).cloned().unwrap_or(Value::Null),"artist":artist,"album":item.get("albumname").or_else(||album.get("title")).cloned().unwrap_or(Value::Null),"albumid":item.get("albumid").or_else(||album.get("id")).cloned().unwrap_or(Value::Null),"albummid":albummid,"interval":item.get("interval").cloned().unwrap_or(Value::Null),"artwork":albummid.as_ref().map(|v|format!("https://y.gtimg.cn/music/photo_new/T002R800x800M000{v}.jpg"))}); let id=value_to_string(raw.get("id")).unwrap_or_default(); normalized_track(id,raw)}).collect::<Vec<_>>();
+    let tracks=songs.into_iter().map(|item|{let album=item.get("album").cloned().unwrap_or(Value::Null); let songmid=value_to_string(item.get("mid").or_else(||item.get("songmid"))); let albummid=value_to_string(item.get("albummid").or_else(||album.get("mid"))); let artist=item.get("singer").and_then(Value::as_array).map(|items|artist_array_from_names(items)).unwrap_or_else(unknown_artist_array); let raw=json!({"id":item.get("id").or_else(||item.get("songid")).cloned().unwrap_or(Value::Null),"songmid":songmid,"title":item.get("title").or_else(||item.get("songname")).cloned().unwrap_or(Value::Null),"artist":artist,"album":item.get("albumname").or_else(||album.get("title")).cloned().unwrap_or(Value::Null),"albumid":item.get("albumid").or_else(||album.get("id")).cloned().unwrap_or(Value::Null),"albummid":albummid,"interval":item.get("interval").cloned().unwrap_or(Value::Null),"artwork":albummid.as_ref().map(|v|format!("https://y.gtimg.cn/music/photo_new/T002R800x800M000{v}.jpg"))}); let id=value_to_string(raw.get("id")).unwrap_or_default(); normalized_track(id,raw)}).collect::<Vec<_>>();
     paged_tracks(request, tracks, total)
 }
 fn parse_lyrics_response(request: &Value, body: &str) -> Value {
@@ -193,7 +193,7 @@ fn parse_play_response(request: &Value, body: &str) -> Value {
 }
 
 fn normalized_track(id: String, raw: Value) -> Value {
-    json!({"id":id,"providerId":PROVIDER_ID,"providerName":PROVIDER_NAME,"title":raw.get("title").and_then(Value::as_str).unwrap_or("Unknown Track"),"artist":raw.get("artist").and_then(Value::as_str).unwrap_or("Unknown Artist"),"album":raw.get("album").and_then(Value::as_str).unwrap_or(""),"duration":normalize_seconds(raw.get("duration").or_else(||raw.get("interval"))),"artwork":raw.get("artwork").cloned().unwrap_or(Value::Null),"raw":raw})
+    json!({"id":id,"providerId":PROVIDER_ID,"providerName":PROVIDER_NAME,"title":raw.get("title").and_then(Value::as_str).unwrap_or("Unknown Track"),"artist":raw.get("artist").and_then(Value::as_array).cloned().map(Value::Array).unwrap_or_else(unknown_artist_array),"album":raw.get("album").and_then(Value::as_str).unwrap_or(""),"duration":normalize_seconds(raw.get("duration").or_else(||raw.get("interval"))),"artwork":raw.get("artwork").cloned().unwrap_or(Value::Null),"raw":raw})
 }
 fn paged_tracks(request: &Value, tracks: Vec<Value>, total: u64) -> Value {
     let page = request.get("page").and_then(Value::as_u64).unwrap_or(1);
@@ -277,18 +277,23 @@ fn url_encode(value: &str, plus_space: bool) -> String {
         .collect()
 }
 
-fn join_names(items: &[Value]) -> String {
-    let v = items
+fn artist_array_from_names(items: &[Value]) -> Value {
+    let artists = items
         .iter()
-        .filter_map(|i| i.get("name").and_then(Value::as_str))
-        .filter(|n| !n.is_empty())
-        .collect::<Vec<_>>()
-        .join(", ");
-    if v.is_empty() {
-        "Unknown Artist".to_string()
+        .filter_map(|item| item.get("name").and_then(Value::as_str))
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .map(|name| Value::String(name.to_string()))
+        .collect::<Vec<_>>();
+    if artists.is_empty() {
+        unknown_artist_array()
     } else {
-        v
+        Value::Array(artists)
     }
+}
+
+fn unknown_artist_array() -> Value {
+    json!(["Unknown Artist"])
 }
 
 fn decode_base64_utf8(value: &str) -> Option<String> {

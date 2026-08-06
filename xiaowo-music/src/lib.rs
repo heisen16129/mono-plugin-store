@@ -143,7 +143,7 @@ fn parse_search_response(request: &Value, body: &str) -> Value {
     let total = value_to_string(payload.get("TOTAL"))
         .and_then(|v| v.parse::<u64>().ok())
         .unwrap_or(songs.len() as u64);
-    let tracks=songs.into_iter().map(|item|{let id=value_to_string(item.get("MUSICRID").or_else(||item.get("DC_TARGETID"))).unwrap_or_default().replace("MUSIC_",""); let title=value_to_string(item.get("NAME").or_else(||item.get("SONGNAME"))).unwrap_or_else(||"Unknown Track".to_string()); let artist=value_to_string(item.get("ARTIST")).unwrap_or_else(||"Unknown Artist".to_string()); let album=value_to_string(item.get("ALBUM")).unwrap_or_default(); let artwork=item.get("web_albumpic_short").and_then(Value::as_str).and_then(kuwo_artwork_short_to_long); let raw=json!({"id":id,"title":title,"artist":artist,"album":album,"albumId":item.get("ALBUMID").cloned().unwrap_or(Value::Null),"artistId":item.get("ARTISTID").cloned().unwrap_or(Value::Null),"duration":item.get("DURATION").cloned().unwrap_or(Value::Null),"artwork":artwork,"formats":item.get("FORMATS").cloned().unwrap_or(Value::Null)}); normalized_track(id,raw)}).collect::<Vec<_>>();
+    let tracks=songs.into_iter().map(|item|{let id=value_to_string(item.get("MUSICRID").or_else(||item.get("DC_TARGETID"))).unwrap_or_default().replace("MUSIC_",""); let title=value_to_string(item.get("NAME").or_else(||item.get("SONGNAME"))).unwrap_or_else(||"Unknown Track".to_string()); let artist=artist_array_from_text(value_to_string(item.get("ARTIST")).as_deref()); let album=value_to_string(item.get("ALBUM")).unwrap_or_default(); let artwork=item.get("web_albumpic_short").and_then(Value::as_str).and_then(kuwo_artwork_short_to_long); let raw=json!({"id":id,"title":title,"artist":artist,"album":album,"albumId":item.get("ALBUMID").cloned().unwrap_or(Value::Null),"artistId":item.get("ARTISTID").cloned().unwrap_or(Value::Null),"duration":item.get("DURATION").cloned().unwrap_or(Value::Null),"artwork":artwork,"formats":item.get("FORMATS").cloned().unwrap_or(Value::Null)}); normalized_track(id,raw)}).collect::<Vec<_>>();
     paged_tracks(request, tracks, total)
 }
 fn parse_lyrics_response(request: &Value, body: &str) -> Value {
@@ -190,7 +190,7 @@ fn parse_play_response(request: &Value, body: &str) -> Value {
 }
 
 fn normalized_track(id: String, raw: Value) -> Value {
-    json!({"id":id,"providerId":PROVIDER_ID,"providerName":PROVIDER_NAME,"title":raw.get("title").and_then(Value::as_str).unwrap_or("Unknown Track"),"artist":raw.get("artist").and_then(Value::as_str).unwrap_or("Unknown Artist"),"album":raw.get("album").and_then(Value::as_str).unwrap_or(""),"duration":normalize_seconds(raw.get("duration").or_else(||raw.get("interval"))),"artwork":raw.get("artwork").cloned().unwrap_or(Value::Null),"raw":raw})
+    json!({"id":id,"providerId":PROVIDER_ID,"providerName":PROVIDER_NAME,"title":raw.get("title").and_then(Value::as_str).unwrap_or("Unknown Track"),"artist":raw.get("artist").and_then(Value::as_array).cloned().map(Value::Array).unwrap_or_else(unknown_artist_array),"album":raw.get("album").and_then(Value::as_str).unwrap_or(""),"duration":normalize_seconds(raw.get("duration").or_else(||raw.get("interval"))),"artwork":raw.get("artwork").cloned().unwrap_or(Value::Null),"raw":raw})
 }
 fn paged_tracks(request: &Value, tracks: Vec<Value>, total: u64) -> Value {
     let page = request.get("page").and_then(Value::as_u64).unwrap_or(1);
@@ -238,6 +238,25 @@ fn value_to_string(value: Option<&Value>) -> Option<String> {
         _ => None,
     }
 }
+fn artist_array_from_text(value: Option<&str>) -> Value {
+    let artists = value
+        .unwrap_or("")
+        .split(|ch| matches!(ch, '&' | '/' | ',' | '\u{FF0C}' | '\u{3001}' | ';' | '\u{FF1B}'))
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .map(|name| Value::String(name.to_string()))
+        .collect::<Vec<_>>();
+    if artists.is_empty() {
+        unknown_artist_array()
+    } else {
+        Value::Array(artists)
+    }
+}
+
+fn unknown_artist_array() -> Value {
+    json!(["Unknown Artist"])
+}
+
 fn normalize_seconds(value: Option<&Value>) -> Value {
     let Some(value) = value_to_string(value) else {
         return Value::Null;

@@ -182,7 +182,7 @@ fn parse_search_tracks(request: &Value, payload: &Value, detail_payload: &Value)
         .and_then(Value::as_u64)
         .unwrap_or(songs.len() as u64);
     let artwork_by_song_id = netease_detail_artwork_map(detail_payload);
-    let tracks=songs.into_iter().map(|song|{let id=value_to_string(song.get("id")).unwrap_or_default(); let album=song.get("album").cloned().unwrap_or(Value::Null); let artist=song.get("artists").and_then(Value::as_array).map(|i|join_names(i)).unwrap_or_else(||"Unknown Artist".to_string()); let artwork=album.get("picUrl").or_else(||album.get("blurPicUrl")).and_then(Value::as_str); let raw=json!({"id":song.get("id").cloned().unwrap_or(Value::Null),"title":song.get("name").cloned().unwrap_or(Value::Null),"artist":artist,"album":album.get("name").cloned().unwrap_or(Value::Null),"albumId":album.get("id").cloned().unwrap_or(Value::Null),"duration":song.get("duration").cloned().unwrap_or(Value::Null),"artwork":artwork}); normalized_track(id,raw)}).collect::<Vec<_>>();
+    let tracks=songs.into_iter().map(|song|{let id=value_to_string(song.get("id")).unwrap_or_default(); let album=song.get("album").cloned().unwrap_or(Value::Null); let artist=song.get("artists").and_then(Value::as_array).map(|items|artist_array_from_names(items)).unwrap_or_else(unknown_artist_array); let artwork=album.get("picUrl").or_else(||album.get("blurPicUrl")).and_then(Value::as_str); let raw=json!({"id":song.get("id").cloned().unwrap_or(Value::Null),"title":song.get("name").cloned().unwrap_or(Value::Null),"artist":artist,"album":album.get("name").cloned().unwrap_or(Value::Null),"albumId":album.get("id").cloned().unwrap_or(Value::Null),"duration":song.get("duration").cloned().unwrap_or(Value::Null),"artwork":artwork}); normalized_track(id,raw)}).collect::<Vec<_>>();
     let tracks = tracks
         .into_iter()
         .map(|track| {
@@ -299,7 +299,7 @@ fn parse_play_response(request: &Value, body: &str) -> Value {
 }
 
 fn normalized_track(id: String, raw: Value) -> Value {
-    json!({"id":id,"providerId":PROVIDER_ID,"providerName":PROVIDER_NAME,"title":raw.get("title").and_then(Value::as_str).unwrap_or("Unknown Track"),"artist":raw.get("artist").and_then(Value::as_str).unwrap_or("Unknown Artist"),"album":raw.get("album").and_then(Value::as_str).unwrap_or(""),"duration":normalize_seconds(raw.get("duration").or_else(||raw.get("interval"))),"artwork":raw.get("artwork").cloned().unwrap_or(Value::Null),"raw":raw})
+    json!({"id":id,"providerId":PROVIDER_ID,"providerName":PROVIDER_NAME,"title":raw.get("title").and_then(Value::as_str).unwrap_or("Unknown Track"),"artist":raw.get("artist").and_then(Value::as_array).cloned().map(Value::Array).unwrap_or_else(unknown_artist_array),"album":raw.get("album").and_then(Value::as_str).unwrap_or(""),"duration":normalize_seconds(raw.get("duration").or_else(||raw.get("interval"))),"artwork":raw.get("artwork").cloned().unwrap_or(Value::Null),"raw":raw})
 }
 fn paged_tracks(request: &Value, tracks: Vec<Value>, total: u64) -> Value {
     let page = request.get("page").and_then(Value::as_u64).unwrap_or(1);
@@ -383,16 +383,21 @@ fn url_encode(value: &str, plus_space: bool) -> String {
         .collect()
 }
 
-fn join_names(items: &[Value]) -> String {
-    let v = items
+fn artist_array_from_names(items: &[Value]) -> Value {
+    let artists = items
         .iter()
-        .filter_map(|i| i.get("name").and_then(Value::as_str))
-        .filter(|n| !n.is_empty())
-        .collect::<Vec<_>>()
-        .join(", ");
-    if v.is_empty() {
-        "Unknown Artist".to_string()
+        .filter_map(|item| item.get("name").and_then(Value::as_str))
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .map(|name| Value::String(name.to_string()))
+        .collect::<Vec<_>>();
+    if artists.is_empty() {
+        unknown_artist_array()
     } else {
-        v
+        Value::Array(artists)
     }
+}
+
+fn unknown_artist_array() -> Value {
+    json!(["Unknown Artist"])
 }

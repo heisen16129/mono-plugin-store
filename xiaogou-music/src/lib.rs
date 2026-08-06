@@ -154,7 +154,7 @@ fn parse_search_response(request: &Value, body: &str) -> Value {
         .pointer("/data/total")
         .and_then(Value::as_u64)
         .unwrap_or(songs.len() as u64);
-    let tracks=songs.into_iter().filter_map(|item|{let hash=value_to_string(item.get("FileHash").or_else(||item.get("hash")).or_else(||item.pointer("/Grp/0/FileHash")))?; let title=value_to_string(item.get("SongName").or_else(||item.get("OriSongName")).or_else(||item.get("songname")))?; let artist=value_to_string(item.get("SingerName").or_else(||item.get("singername"))).unwrap_or_else(||"Unknown Artist".to_string()); let album=value_to_string(item.get("AlbumName").or_else(||item.get("album_name"))).unwrap_or_default(); let artwork=value_to_string(item.get("Image").or_else(||item.get("album_sizable_cover")).or_else(||item.pointer("/Grp/0/Image"))).map(|v|v.replace("{size}","1080")); let raw=json!({"id":hash,"title":title,"artist":artist,"album":album,"duration":item.get("Duration").or_else(||item.get("duration")).cloned().unwrap_or(Value::Null),"artwork":artwork,"album_id":item.get("AlbumID").or_else(||item.get("album_id")).or_else(||item.pointer("/Grp/0/AlbumID")).cloned().unwrap_or(Value::Null),"album_audio_id":item.get("album_audio_id").cloned().unwrap_or(Value::Null),"320hash":item.get("HQFileHash").or_else(||item.get("320hash")).or_else(||item.pointer("/Grp/0/HQFileHash")).cloned().unwrap_or(Value::Null),"sqhash":item.get("SQFileHash").or_else(||item.get("sqhash")).or_else(||item.pointer("/Grp/0/SQFileHash")).cloned().unwrap_or(Value::Null),"ResFileHash":item.get("ResFileHash").or_else(||item.pointer("/Grp/0/ResFileHash")).cloned().unwrap_or(Value::Null),"origin_hash":item.get("origin_hash").cloned().unwrap_or(Value::Null)}); Some(normalized_track(hash,raw))}).collect::<Vec<_>>();
+    let tracks=songs.into_iter().filter_map(|item|{let hash=value_to_string(item.get("FileHash").or_else(||item.get("hash")).or_else(||item.pointer("/Grp/0/FileHash")))?; let title=value_to_string(item.get("SongName").or_else(||item.get("OriSongName")).or_else(||item.get("songname")))?; let artist=artist_array_from_text(value_to_string(item.get("SingerName").or_else(||item.get("singername"))).as_deref()); let album=value_to_string(item.get("AlbumName").or_else(||item.get("album_name"))).unwrap_or_default(); let artwork=value_to_string(item.get("Image").or_else(||item.get("album_sizable_cover")).or_else(||item.pointer("/Grp/0/Image"))).map(|v|v.replace("{size}","1080")); let raw=json!({"id":hash,"title":title,"artist":artist,"album":album,"duration":item.get("Duration").or_else(||item.get("duration")).cloned().unwrap_or(Value::Null),"artwork":artwork,"album_id":item.get("AlbumID").or_else(||item.get("album_id")).or_else(||item.pointer("/Grp/0/AlbumID")).cloned().unwrap_or(Value::Null),"album_audio_id":item.get("album_audio_id").cloned().unwrap_or(Value::Null),"320hash":item.get("HQFileHash").or_else(||item.get("320hash")).or_else(||item.pointer("/Grp/0/HQFileHash")).cloned().unwrap_or(Value::Null),"sqhash":item.get("SQFileHash").or_else(||item.get("sqhash")).or_else(||item.pointer("/Grp/0/SQFileHash")).cloned().unwrap_or(Value::Null),"ResFileHash":item.get("ResFileHash").or_else(||item.pointer("/Grp/0/ResFileHash")).cloned().unwrap_or(Value::Null),"origin_hash":item.get("origin_hash").cloned().unwrap_or(Value::Null)}); Some(normalized_track(hash,raw))}).collect::<Vec<_>>();
     paged_tracks(request, tracks, total)
 }
 fn parse_lyrics_response(_request: &Value, body: &str) -> Value {
@@ -242,7 +242,7 @@ fn parse_play_response(request: &Value, body: &str) -> Value {
 }
 
 fn normalized_track(id: String, raw: Value) -> Value {
-    json!({"id":id,"providerId":PROVIDER_ID,"providerName":PROVIDER_NAME,"title":raw.get("title").and_then(Value::as_str).unwrap_or("Unknown Track"),"artist":raw.get("artist").and_then(Value::as_str).unwrap_or("Unknown Artist"),"album":raw.get("album").and_then(Value::as_str).unwrap_or(""),"duration":normalize_seconds(raw.get("duration").or_else(||raw.get("interval"))),"artwork":raw.get("artwork").cloned().unwrap_or(Value::Null),"raw":raw})
+    json!({"id":id,"providerId":PROVIDER_ID,"providerName":PROVIDER_NAME,"title":raw.get("title").and_then(Value::as_str).unwrap_or("Unknown Track"),"artist":raw.get("artist").and_then(Value::as_array).cloned().map(Value::Array).unwrap_or_else(unknown_artist_array),"album":raw.get("album").and_then(Value::as_str).unwrap_or(""),"duration":normalize_seconds(raw.get("duration").or_else(||raw.get("interval"))),"artwork":raw.get("artwork").cloned().unwrap_or(Value::Null),"raw":raw})
 }
 fn paged_tracks(request: &Value, tracks: Vec<Value>, total: u64) -> Value {
     let page = request.get("page").and_then(Value::as_u64).unwrap_or(1);
@@ -290,6 +290,25 @@ fn value_to_string(value: Option<&Value>) -> Option<String> {
         _ => None,
     }
 }
+fn artist_array_from_text(value: Option<&str>) -> Value {
+    let artists = value
+        .unwrap_or("")
+        .split(|ch| matches!(ch, '&' | '/' | ',' | '\u{FF0C}' | '\u{3001}' | ';' | '\u{FF1B}'))
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .map(|name| Value::String(name.to_string()))
+        .collect::<Vec<_>>();
+    if artists.is_empty() {
+        unknown_artist_array()
+    } else {
+        Value::Array(artists)
+    }
+}
+
+fn unknown_artist_array() -> Value {
+    json!(["Unknown Artist"])
+}
+
 fn normalize_seconds(value: Option<&Value>) -> Value {
     let Some(value) = value_to_string(value) else {
         return Value::Null;
