@@ -86,6 +86,20 @@
       "entry": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/xiaowo-music/dist/xiaowo.wasm"
     },
     {
+      "id": "mono-native-wasm-gdstudio",
+      "name": "GD音乐台",
+      "version": "1.0.0",
+      "kind": "music",
+      "runtime": "wasm",
+      "author": "GD Studio",
+      "description": "基于 GD音乐台 API 的学习用途音源插件，默认使用 netease，搜索列表不预取封面。",
+      "updatedAt": "2026-07-24",
+      "capabilities": ["search", "play", "lyrics"],
+      "highlights": ["支持 GD音乐台搜索", "搜索列表不预取封面", "支持 LRC 与翻译歌词"],
+      "permissions": ["network"],
+      "entry": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/master/gdstudio-music/dist/gdstudio.wasm"
+    },
+    {
       "id": "mono-wasm-aq-lyrics",
       "name": "阿Q歌词",
       "version": "1.0.0",
