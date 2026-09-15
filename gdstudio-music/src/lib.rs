@@ -5,6 +5,7 @@ const PROVIDER_ID: &str = "mono-native-wasm-gdstudio";
 const PROVIDER_NAME: &str = "GD音乐台";
 const API_BASE: &str = "https://music-api.gdstudio.xyz/api.php";
 const DEFAULT_SOURCE: &str = "netease";
+const DEFAULT_QUALITY: &str = "320";
 
 thread_local! { static LAST_LEN: Cell<usize> = const { Cell::new(0) }; }
 
@@ -49,9 +50,10 @@ fn handle_request(request: Value) -> Value {
     match request.get("action").and_then(Value::as_str) {
         Some("metadata") => metadata_response(),
         Some("search") => search_request(&request),
-        Some("qualities") => qualities_response(),
+        Some("qualities") => qualities_response(&request),
         Some("play") => play_request(&request),
         Some("lyrics") => lyrics_request(&request),
+        Some("cover") => cover_request(&request),
         Some("host_response") => host_response(&request),
         action => json!({ "error": format!("unsupported action: {:?}", action) }),
     }
@@ -81,9 +83,24 @@ fn metadata_response() -> Value {
         "author": "GD Studio",
         "description": "基于 GD音乐台 API 的学习用途音源插件，默认使用 netease，搜索列表不预取封面。",
         "updatedAt": "2026-07-24",
-        "capabilities": ["search", "play", "lyrics"],
+        "capabilities": ["search", "play", "lyrics", "cover"],
         "highlights": ["支持 GD音乐台搜索", "搜索列表不预取封面", "支持 LRC 与翻译歌词"],
-        "permissions": ["network"]
+        "permissions": ["network"],
+        "configSchema": {
+            "fields": [{
+                "key": "defaultQuality",
+                "label": "\u{9ed8}\u{8ba4}\u{97f3}\u{8d28}",
+                "type": "select",
+                "defaultValue": DEFAULT_QUALITY,
+                "options": [
+                    { "label": "\u{6807}\u{51c6}\u{97f3}\u{8d28}", "value": "128" },
+                    { "label": "\u{8f83}\u{9ad8}\u{97f3}\u{8d28}", "value": "192" },
+                    { "label": "\u{9ad8}\u{97f3}\u{8d28}", "value": "320" },
+                    { "label": "\u{65e0}\u{635f}\u{97f3}\u{8d28}", "value": "740" },
+                    { "label": "\u{6700}\u{9ad8}\u{97f3}\u{8d28}", "value": "999" }
+                ]
+            }]
+        }
     })
 }
 
@@ -112,7 +129,7 @@ fn search_request(request: &Value) -> Value {
     host_get(&url)
 }
 
-fn qualities_response() -> Value {
+fn qualities_response(request: &Value) -> Value {
     json!({
         "qualities": [
             { "id": "128", "name": "标准音质", "available": true },
@@ -121,7 +138,7 @@ fn qualities_response() -> Value {
             { "id": "740", "name": "无损音质", "available": true },
             { "id": "999", "name": "最高音质", "available": true }
         ],
-        "defaultQuality": "320"
+        "defaultQuality": configured_default_quality(request)
     })
 }
 
@@ -131,7 +148,14 @@ fn play_request(request: &Value) -> Value {
         return json!({ "error": "GD track missing id." });
     };
     let source = track_source(track).unwrap_or_else(|| request_source(request));
-    let quality = quality_to_br(request.get("quality").and_then(Value::as_str).unwrap_or("320"));
+    let quality = quality_to_br(
+        request
+            .get("quality")
+            .and_then(Value::as_str)
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .unwrap_or_else(|| configured_default_quality(request)),
+    );
     let url = format!(
         "{API_BASE}?types=url&source={}&id={}&br={quality}",
         url_encode(&source, false),
@@ -154,6 +178,20 @@ fn lyrics_request(request: &Value) -> Value {
     host_get(&url)
 }
 
+fn cover_request(request: &Value) -> Value {
+    let track = request.get("track").unwrap_or(&Value::Null);
+    let Some(id) = pic_id(track) else {
+        return json!({ "error": "GD cover track missing pic id." });
+    };
+    let source = track_source(track).unwrap_or_else(|| request_source(request));
+    let url = format!(
+        "{API_BASE}?types=pic&source={}&id={}&size=500",
+        url_encode(&source, false),
+        url_encode(&id, false)
+    );
+    host_get(&url)
+}
+
 fn host_response(request: &Value) -> Value {
     let original = request.get("request").unwrap_or(&Value::Null);
     let status = request.pointer("/response/status").and_then(Value::as_u64).unwrap_or(0);
@@ -166,6 +204,7 @@ fn host_response(request: &Value) -> Value {
         Some("search") => parse_search_response(original, body),
         Some("play") => parse_play_response(original, body),
         Some("lyrics") => parse_lyrics_response(original, body),
+        Some("cover") => parse_cover_response(body),
         action => json!({ "error": format!("unsupported host response action: {:?}", action) }),
     }
 }
@@ -204,7 +243,7 @@ fn parse_play_response(request: &Value, body: &str) -> Value {
     let quality = payload
         .get("br")
         .and_then(|value| value_to_string(Some(value)))
-        .unwrap_or_else(|| quality_to_br(request.get("quality").and_then(Value::as_str).unwrap_or("320")));
+        .unwrap_or_else(|| quality_to_br(configured_default_quality(request)));
     json!({
         "url": url,
         "path": url,
@@ -215,11 +254,19 @@ fn parse_play_response(request: &Value, body: &str) -> Value {
         "artwork": Value::Null,
         "quality": quality,
         "lyrics": Value::Null,
-        "sourceId": track.get("id").cloned().unwrap_or(Value::Null),
+        "sourceId": source_id_value(track),
         "sourceName": PROVIDER_NAME,
         "sourceProviderId": PROVIDER_ID,
-        "sourceRaw": track
+        "sourceRaw": track_source_raw(track)
     })
+}
+
+fn source_id_value(track: &Value) -> Value {
+    track.get("sourceId").cloned().unwrap_or(Value::Null)
+}
+
+fn track_source_raw(track: &Value) -> Value {
+    track.get("sourceRaw").cloned().unwrap_or(Value::Null)
 }
 
 fn parse_lyrics_response(request: &Value, body: &str) -> Value {
@@ -246,6 +293,25 @@ fn parse_lyrics_response(request: &Value, body: &str) -> Value {
         "defaultFormat": "lrc",
         "lyrics": lyrics
     })
+}
+
+fn parse_cover_response(body: &str) -> Value {
+    let value = body.trim();
+    if value.starts_with("http://") || value.starts_with("https://") {
+        return Value::String(value.to_string());
+    }
+
+    let Ok(payload) = serde_json::from_str::<Value>(body) else {
+        return json!({ "error": format!("{} cover response is not a URL", PROVIDER_NAME) });
+    };
+    ["/url", "/data/url", "/data", "/pic", "/cover"]
+        .iter()
+        .filter_map(|path| payload.pointer(path))
+        .filter_map(Value::as_str)
+        .map(str::trim)
+        .find(|value| value.starts_with("http://") || value.starts_with("https://"))
+        .map(|value| Value::String(value.to_string()))
+        .unwrap_or_else(|| json!({ "error": format!("{} did not return a cover url.", PROVIDER_NAME) }))
 }
 
 fn normalized_track(item: &Value) -> Option<Value> {
@@ -280,34 +346,26 @@ fn normalized_track(item: &Value) -> Option<Value> {
         "album": album,
         "duration": Value::Null,
         "artwork": Value::Null,
-        "raw": raw
+        "sourceRaw": raw
     }))
 }
 
-fn normalize_artist(value: Option<&Value>) -> Value {
-    let artists = match value {
-        Some(Value::Array(items)) => items
-            .iter()
-            .filter_map(|item| match item {
-                Value::String(value) => Some(value.trim()),
-                Value::Object(_) => item.get("name").and_then(Value::as_str).map(str::trim),
-                _ => None,
-            })
-            .filter(|value| !value.is_empty())
-            .map(|name| Value::String(name.to_string()))
-            .collect::<Vec<_>>(),
-        Some(Value::String(value)) => value
-            .split(|ch| matches!(ch, '&' | '/' | ',' | '\u{FF0C}' | '\u{3001}' | ';' | '\u{FF1B}'))
-            .map(str::trim)
-            .filter(|name| !name.is_empty())
-            .map(|name| Value::String(name.to_string()))
-            .collect::<Vec<_>>(),
-        _ => Vec::new(),
-    };
-    if artists.is_empty() {
-        json!(["Unknown Artist"])
-    } else {
-        Value::Array(artists)
+fn normalize_artist(value: Option<&Value>) -> String {
+    match value {
+        Some(Value::Array(items)) => {
+            let names = items
+                .iter()
+                .filter_map(|item| match item {
+                    Value::String(value) => Some(value.trim()),
+                    Value::Object(_) => item.get("name").and_then(Value::as_str).map(str::trim),
+                    _ => None,
+                })
+                .filter(|value| !value.is_empty())
+                .collect::<Vec<_>>();
+            if names.is_empty() { "Unknown Artist".to_string() } else { names.join(", ") }
+        }
+        Some(Value::String(value)) if !value.trim().is_empty() => value.trim().to_string(),
+        _ => "Unknown Artist".to_string(),
     }
 }
 
@@ -336,9 +394,9 @@ fn request_source(request: &Value) -> String {
 }
 
 fn track_source(track: &Value) -> Option<String> {
-    ["source", "sourceId"]
-        .iter()
-        .find_map(|key| track.get(*key).and_then(Value::as_str))
+    track
+        .get("sourceRaw")
+        .and_then(|source_raw| ["source"].iter().find_map(|key| source_raw.get(*key).and_then(Value::as_str)))
         .map(str::trim)
         .filter(|value| is_supported_source(value))
         .map(str::to_string)
@@ -349,15 +407,29 @@ fn is_supported_source(source: &str) -> bool {
 }
 
 fn track_id(track: &Value) -> Option<String> {
-    ["id", "trackId"]
-        .iter()
-        .find_map(|key| value_to_string(track.get(*key)))
+    value_to_string(track.get("sourceId")).or_else(|| {
+        track.get("sourceRaw").and_then(|source_raw| {
+            ["id", "trackId"]
+                .iter()
+                .find_map(|key| value_to_string(source_raw.get(*key)))
+        })
+    })
 }
 
 fn lyric_id(track: &Value) -> Option<String> {
-    ["lyricId", "lyric_id"]
-        .iter()
-        .find_map(|key| value_to_string(track.get(*key)))
+    track.get("sourceRaw").and_then(|source_raw| {
+        ["lyricId", "lyric_id"]
+            .iter()
+            .find_map(|key| value_to_string(source_raw.get(*key)))
+    })
+}
+
+fn pic_id(track: &Value) -> Option<String> {
+    track.get("sourceRaw").and_then(|source_raw| {
+        ["picId", "pic_id"]
+            .iter()
+            .find_map(|key| value_to_string(source_raw.get(*key)))
+    })
 }
 
 fn value_to_string(value: Option<&Value>) -> Option<String> {
@@ -369,13 +441,34 @@ fn value_to_string(value: Option<&Value>) -> Option<String> {
 }
 
 fn quality_to_br(quality: &str) -> String {
-    match quality.trim().to_lowercase().as_str() {
+    match normalize_quality(quality) {
         "128" | "128k" => "128".to_string(),
         "192" | "192k" => "192".to_string(),
         "320" | "320k" => "320".to_string(),
         "740" | "flac" | "lossless" => "740".to_string(),
         "999" | "hires" | "high" => "999".to_string(),
         _ => "320".to_string(),
+    }
+}
+
+fn configured_default_quality(request: &Value) -> &'static str {
+    let quality = request
+        .get("config")
+        .and_then(|config| config.get("defaultQuality"))
+        .and_then(Value::as_str)
+        .or_else(|| request.get("defaultQuality").and_then(Value::as_str))
+        .unwrap_or(DEFAULT_QUALITY);
+    normalize_quality(quality)
+}
+
+fn normalize_quality(quality: &str) -> &'static str {
+    match quality.trim().to_lowercase().as_str() {
+        "128" | "128k" => "128",
+        "192" | "192k" => "192",
+        "320" | "320k" => "320",
+        "740" | "flac" | "lossless" => "740",
+        "999" | "hires" | "high" => "999",
+        _ => DEFAULT_QUALITY,
     }
 }
 
