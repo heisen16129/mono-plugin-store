@@ -12,7 +12,7 @@
 
 ## 市场目录
 
-运行 `python tooling/catalog.py releases.json catalog/v1.json`。输入文件由发布人准备，逐条绑定已发布的包与实际 Release 地址：
+运行 `python tooling/catalog.py releases.json catalog.json`。输入文件由发布人准备，逐条绑定已发布的包与实际 Release 地址：
 
 ```json
 [
