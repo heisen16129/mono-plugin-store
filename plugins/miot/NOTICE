@@ -1,0 +1,12 @@
+小爱音箱 · Mono port
+Original: hanxi / Songloft, https://github.com/songloft-org/songloft-plugin-miot
+Mono adaptation: Mono contributors. This is an independent port, not a vendor release or endorsement.
+The Mono port changes the host runtime, service and storage adapters, playback integration,
+and the Vue page/theme integration under backend/ and ui/. The upstream README is retained as UPSTREAM.md in source.
+See LICENSE for Apache-2.0, and licenses/ for dependency and asset terms.
+
+The bundled Material Icons font subsets retain their original Google LLC copyright notices;
+the names and glyph subsets were adapted for the player and Miot UI. Their Apache-2.0 text is in licenses/MATERIAL-ICONS.txt.
+Holiday data: NateScarlet/holiday-cn. Generated pinyin lookup data: pinyin-pro.
+Frontend runtime: Vue. Backend bundle: ws, pako and @songloft/plugin-sdk.
+Device names and protocol references are for compatibility only.
