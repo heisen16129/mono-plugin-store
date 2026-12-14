@@ -258,6 +258,82 @@
       "size": 1838241
     },
     {
+      "id": "org.mono.nairocy-kugou",
+      "name": "OneMusic 酷狗",
+      "version": "1.0.4",
+      "minHostVersion": "0.1.0",
+      "apiVersion": 2,
+      "permissions": [
+        "runtime.host-js.execute",
+        "config.read"
+      ],
+      "author": "onemusic（原脚本） · 适配：Mono",
+      "description": "接入 OneMusic 酷狗音源，在 Mono 中搜索和播放歌曲。",
+      "iconWebp": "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",
+      "category": "music-sources",
+      "channel": "stable",
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-kugou-v1.0.4/org.mono.nairocy-kugou-1.0.4.mono-plugin",
+      "sha256": "17cdc672c2e18aa89601107466449e80f366304d5ea0e4e0ca4177addb680f82",
+      "size": 530477
+    },
+    {
+      "id": "org.mono.nairocy-kuwo",
+      "name": "OneMusic 酷我",
+      "version": "1.0.4",
+      "minHostVersion": "0.1.0",
+      "apiVersion": 2,
+      "permissions": [
+        "runtime.host-js.execute",
+        "config.read"
+      ],
+      "author": "onemusic（原脚本） · 适配：Mono",
+      "description": "接入 OneMusic 酷我音源，在 Mono 中搜索和播放歌曲。",
+      "iconWebp": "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",
+      "category": "music-sources",
+      "channel": "stable",
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-kuwo-v1.0.4/org.mono.nairocy-kuwo-1.0.4.mono-plugin",
+      "sha256": "7252216821df5fc875172aa992b19e3615ccebc5438108850e15825fcb48cfb2",
+      "size": 452338
+    },
+    {
+      "id": "org.mono.nairocy-qishui",
+      "name": "OneMusic 汽水",
+      "version": "1.0.4",
+      "minHostVersion": "0.1.0",
+      "apiVersion": 2,
+      "permissions": [
+        "runtime.host-js.execute",
+        "config.read"
+      ],
+      "author": "onemusic（原脚本） · 适配：Mono",
+      "description": "接入 OneMusic 汽水音源，在 Mono 中搜索和播放歌曲。",
+      "iconWebp": "UklGRu4EAABXRUJQVlA4IOIEAAAQHQCdASpgAGAAPiEQhkIhoQtUikgMAQJYgDVeZb+k6nXy38N/2M+Dap/1f7yZPPzT/kfyU/xnaP8TL/Gf0fsAeaz9K/8b/RvfV8Wb3AP6F/OOsz9AD9kPSf/XT4Qf2c/ab2Kswg7ZP6N+QHQdesGTmehfkh5me6q/mX5CflvmOv639sHkAcTzxqcUX+Z9kH+i/1Hl6+cP9d9oH2C/yH+k/5fgd/2AOj2K4MzQlXKfZy3bMp649JgntlP/ETMHuBUDAHGfBp4Wg2JVxBU8+omlA70wO9HGAM3NxRmpcxBO+hiy8uQbSYoJFIJ59503FSoAAP7/YBpAWcAmP4Zemumf97uvKq8DGX+X7CZyWukOwuRFS2AOZdupUMzmwyoxiq7lFwRxj5M4BPMoHSjtoiN7N2c71KYfvfTEC4VtPqF0PuwD9cdei340nf46DJA/+N+q0RvG9+IR1H9TNnEGXQGUMvHDNXkrUpl6GaIuVYX9fd286CGQVB4wGPpAJHj+/Yn8YvmHECsGChT/aj+to5R3cPlY32KeI7Q2LtSTLpzFH62NzJrkSOVwy1IYJemcJSSICV/317pmrXEepx2+OGM7gghFUPZp/d4+/WearvPT9HTk+mQFfy//0qcFjF/GgHkQEeSCNd26X+LqTVlDiOSTsMKTucFX6IeoOFerORJwbjFiYWZj+R0ltyZLjZrcFDal/C26/tQL/v8Zs+3dcAGSK5615MsMX7dabn8vkmb/h++BlHCf+L6sdlTDFqNJVkpyf4g9HoiPHoxggWnDO7zzL+ol1Tb5c9zjCHPRXKPuNLbPplNF49iqJBg0BF1qM3J2rCgGWqK5EZ3v/FGKQd/cuczpZJVB02BCVonMu75AuGZmqxF3j4sFrj9KwP9PqX845HTMlbt6KNoBnv1QBh2JeBjf2rgBT2a828p4vP5SqFOP98Owx/59WV/T4QJQUGCmtMY4v/+9tf6s7vZEJeDh+wb202CBWtsQR7PljAnn/5QBC693rCoYhD40clvIOCKwXZ4ZUhPnch9r/VaV6doFW3v2HHB9uudqiBHZjymMmSlH8VPoXy9MPY6yGmP/L9e4plB/6V9ZlAPUI4SPmv2X3Z4KRt2sgLiZDObyst8X/NMJuuPz/3k+zeiTxcLsk1j7711DqjTdfDWMs9+qtmrdtQmd2dT/i44EMJPlsg2Cp6fLhoj/Kp/w4HoXi7jEjqHPmEo8CGf8Drsh18V/Oaqqbh6fQhZsBzePzVhqVrrCukQKvza7eTboLutZi0mRVuJmfeqdeKJx1EMwr9HKY+yWYfh5gKVyoRV5JjoQdITZlhZleULngzqSyMm5Zscov4eCqbOgQig+qcMS2/6pvh313jqO6PSJQed+32Op9+fEw3zpPlubV2h0LP93VtTfSm1DfNtX8xmvzFwXf//xc2lMabV97TrIoRSm+lhuwK+9pVDpZWROQktTeIOBt8Ftyc8nGE/seXFfEQ35HkftosjtnVaem8fgPvuJqT+sFUOr9UyUDUgqz6Lg7r+yId/nIYYBuMh3Gm7pIWkTYVdPRSbYVx8Nvjb2/q6wEnmJqrR9jwvrgDlAYT5+DWNWR9gASEyCip6SzwocBFPcodBPXUwtziUyLeaqXVgmz6KGfZftwyfbCc+WA8PTCf0VTcFSAAAAAA==",
+      "category": "music-sources",
+      "channel": "stable",
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-qishui-v1.0.4/org.mono.nairocy-qishui-1.0.4.mono-plugin",
+      "sha256": "ac35b1804b7f105c39a36ba895e89e80121d32cbc76ca51c05b6df621e5e4e13",
+      "size": 522296
+    },
+    {
+      "id": "org.mono.nairocy-qq",
+      "name": "OneMusic QQ音乐",
+      "version": "1.0.4",
+      "minHostVersion": "0.1.0",
+      "apiVersion": 2,
+      "permissions": [
+        "runtime.host-js.execute",
+        "config.read"
+      ],
+      "author": "onemusic（原脚本） · 适配：Mono",
+      "description": "接入 OneMusic QQ 音乐音源，在 Mono 中搜索和播放歌曲。",
+      "iconWebp": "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",
+      "category": "music-sources",
+      "channel": "stable",
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-qq-v1.0.4/org.mono.nairocy-qq-1.0.4.mono-plugin",
+      "sha256": "52abe28b21783d349a7894a89eb4d22cd3772fdf6b17ee2a0015e402e3b651cf",
+      "size": 489991
+    },
+    {
       "id": "org.mono.netease-music",
       "name": "网易云音乐",
       "version": "1.0.4",
