@@ -1,0 +1,46 @@
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05070d}
+.mono-startup-visual{position:fixed;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.mono-startup-visual[hidden]{display:none}
+
+.mono-startup-wordmark {
+  display: none;
+  position: fixed;
+  top: 45%;
+  left: clamp(14px, 8vw, 140px);
+  pointer-events: none;
+  font: italic 800 clamp(22px, min(10.8vw, 16vh), 180px)/1 system-ui, sans-serif;
+  letter-spacing: .085em;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  color: #e8f5ff;
+  -webkit-text-stroke: 1px #c6e9ff;
+  text-shadow: 0 0 .16em rgb(112 195 255 / 48%);
+}
+
+#mono-boot-film:not([hidden]) + .mono-startup-wordmark {
+  display: block;
+  animation: mono-wordmark-scan 4.083s linear both;
+}
+
+@keyframes mono-wordmark-scan {
+  0%, 53% { opacity: 0; clip-path: inset(-20% 100% -20% -12%); color: transparent; }
+  58% { opacity: .75; clip-path: inset(-20% 100% -20% -12%); color: transparent; }
+  79% { opacity: .95; clip-path: inset(-20% -15% -20% -12%); color: transparent; text-shadow: none; }
+  93%, 100% { opacity: 1; clip-path: inset(-20% -15% -20% -12%); color: #e8f5ff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mono-boot-film:not([hidden]) + .mono-startup-wordmark { animation: none; }
+}
+
+/* Both panes use the entire final frame, clipped at the exact same midpoint. */
+html:has(body.mono-exiting), body.mono-exiting { background: transparent; }
+#mono-startup-exit { position: fixed; inset: 0; pointer-events: none; }
+.mono-exit-half { position: absolute; inset: 0; }
+.mono-exit-half .mono-startup-wordmark { display: block; }
+.mono-exit-upper { clip-path: inset(0 0 50% 0); }
+.mono-exit-lower { clip-path: inset(50% 0 0 0); }
+.mono-exiting .mono-exit-upper { animation: mono-door-up 550ms cubic-bezier(.22,.7,.23,1) both; }
+.mono-exiting .mono-exit-lower { animation: mono-door-down 550ms cubic-bezier(.22,.7,.23,1) both; }
+@keyframes mono-door-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes mono-door-down { from { transform: translateY(0); } to { transform: translateY(50%); } }

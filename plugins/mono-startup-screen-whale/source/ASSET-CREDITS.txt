@@ -1,0 +1,24 @@
+MONO / DSH non-commercial preview
+For non-commercial preview; do not include these whale assets in a commercial distribution.
+
+Boot clip: Whale Girl Scan (whale-girl-scan.mp4), via Alice-Marx/dsh-boot-animation.
+Source: https://github.com/Alice-Marx/dsh-boot-animation/blob/main/assets/templates/whale-girl-scan/assets/whale-girl-scan.mp4
+Verified Git blob: 8848daf137c2e87c258957502c74ae0d87b8a550
+Upstream: NativeDog1/dsh-boot-animation, media/deepseek-cyberpunk-intro.mp4.
+BSD-3-Clause (upstream declaration); original animation artist not identified in the template notice.
+License: https://github.com/NativeDog1/dsh-boot-animation/blob/main/LICENSE
+See LICENSE-SCAN-BSD-3-Clause.txt. Clip trimmed to the first fully open eye, resized, visible product wordmarks and title removed, and converted to silent animated WebP; no DSH software is included.
+
+Whale Girl - The Unreached / stushansusu.
+Original: https://github.com/zhu1090093659/dsh-web/tree/dev/market/dist/assets/skins/whale-fantasy
+Trimmed source: https://github.com/jiangwangyang/dsh-skin-whale-fantasy/blob/main/assets/whale-blink-loop.mp4
+Verified Git blob: 47d8c5a79a3f59eac02ae8ec018382001f706248
+whale-loop.webp and whale-frame.webp: resized, transcoded to WebP, first frame extracted for reduced motion and handoff. CC BY-NC-SA 4.0; see LICENSE-WHALE-CC-BY-NC-SA-4.0.txt and https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+This preview also uses the same non-commercial whale artwork in the selectable Mono theme. The main-window layout is unchanged. No affiliation with or endorsement from DeepSeek, DSH, or any asset author.
+
+whale-wallpaper.mp4 uses the same original whale background, resized and re-encoded as a silent H.264 loop; CC BY-NC-SA 4.0.
+
+startup-preview.webp is a still from the adapted BSD-3-Clause opening with Mono lettering, not the wallpaper.
+
+boot-end.webp is the final frame of the same opening, used for the split exit.
