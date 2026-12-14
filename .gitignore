@@ -1,19 +1,10 @@
-# Dependencies
 node_modules/
-
-# Environment and local configuration
+dist/
+target/
+.history/
+.reference/
+*.mono-plugin
+*.log
 .env
 .env.*
-!.env.example
-
-# Editor and OS files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Local history and uploaded scratch files
-.history/
-
-
+__pycache__/

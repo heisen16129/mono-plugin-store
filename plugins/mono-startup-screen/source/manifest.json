@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "org.mono.startup-screen",
+  "name": "Mono 启动动画",
+  "author": "6shenhonghong9（原作） · 移植：Mono",
+  "description": "Mono 启动时播放扫描与分幕开屏动画。",
+  "version": "1.4.6",
+  "iconWebp": "UklGRqYDAABXRUJQVlA4TJoDAAAvP8APAA/kto0kR+peeeed+Sqbzz+MN9/TqisNR5Fsu8o5L3zC6gsgCkAHLvGCIHY5vDNOY9t2lbPfe/9/SbJUgqJWqqEONDKnu+c/wOFDUiJQRpH1+/9JSgQBBZQUIRQgWSRAIlBIsiJIpdiwYcOOz/svKSKQQK/3E+jxeJOUCP2AQFBAIBBIEoRKATEAysBcQ0J7r9gopWmni0s9QwFKitpf0+J6uwKBbvebpIB0PQglKd/v1z9F0javFTfrelIKah1s2LDgAhs2bJTS/PLxGz9E7b1SSlNrdz4fecxs2LBhY3fc2eY1GxJa61obxjSrtZOwLBe9T+SwIIcVEmrtam1Om7395UQSEQoRId7vcEjbts2Ym6Yx3mbV2Khj27ZRx7adv57MOzu7k+LjM3wi+u/AbSRFSo6ph6fnnvD+XTFXhQK/x8dRLYpBO8kcRQ3gU1yF/0y0WzpMxWInyS3jUETrlhmdl09akMZ0QVkgSPM0G9rmXh4en5+e4cX+WJQ/OAKsvkA8PZeHl7lJHjbycW93c3tL7WyMRKQEx0aMAG4pI3f3DgUzR7tX40ODdmC4NpZhNIDRYsBaHL/aPWLnfHP8VUwk4us4pi9rNJGIMRI2BTsnW0PROW+NPwXoI4VSRiuMyZG4dRLCzdZgZCCZakL8k1JRDaDdOg8DmvANfPj00YLxCTJMGLjYGYj00wawkzI1MamEsUgbrv5IvXPBTMHBxjARVRcWWWu18i/OzClYFMlkOTxE0OENU8CGctLGRomoCBU11UJqj39hegYsCk2Ww+cQQUfH0pBx3mAUGdXxfSkrRVA0yHL4HDJolMM8b11REUoqykAbGmQ5CBSkiJDWnXCglPpH4c1ym51RX1VpsC4z/duP7xZ1emZdlTFYnyGFWy8DnqX1NZd2pamhUQmzuvz75y8lNKyS5VihlWzJExSd2Nze2ULY2tnW1dOtjW5Vvf19QqJq1UZr06WglSxZZ7tN9AQDYjse7x/c3t0+aQBurqUESSmHW3zsiPXxh/8T7h/h/kP/+nn3AtatkNfNkjIAoEKWg75uhrJukzflUpfSKK2QUhv6uh3avoG+zyXGGPnMrHyGLAc47n0j9H0LCJ2U+alpa+ZTEAgp+1YY9k0HEVFhylezgEZahyxI2PZdqqkp1lpQLt2EK2+ghEGGvIF/3vIC8qaXkLfxzxt5563c82b+eTv/c9N/JS/g3Mz/3M79fwMF",
+  "minHostVersion": "0.1.2",
+  "dataVersion": 1,
+  "permissions": [],
+  "modules": [
+    {
+      "id": "page",
+      "runtime": "isolated-web",
+      "entry": "index.html",
+      "required": true,
+      "uiSlots": [
+        {
+          "id": "startup",
+          "slot": "startup.page",
+          "kind": "single",
+          "view": "page",
+          "label": "Mono 启动动画"
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "warm-orange",
+      "name": "Mono 启动风格",
+      "author": "Mono Player",
+      "palette": {
+        "background": "#ECEAE6",
+        "surface": "#ECEAE6",
+        "text": "#0A0A0A",
+        "muted": "#5E5C58",
+        "accent": "#FF7500",
+        "border": "#D2D0CC",
+        "selected": "#DEDDDA",
+        "primary": "#0A0A0A"
+      },
+      "regionBackgrounds": {
+        "player": "#DCDAD6"
+      }
+    }
+  ]
+}
