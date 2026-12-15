@@ -1,0 +1,30 @@
+name: Publish MineRadio lyrics 1.1.32
+on:
+  push:
+    branches: [release-mineradio-1-1-32]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and verify package
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          git init .
+          git fetch --depth=2 https://github.com/heisen16129/mono-plugin-store.git "$RELEASE_SHA"
+          git checkout --detach FETCH_HEAD
+          cd _release_payload
+          sha256sum -c sha256sums
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: heisen16129/mono-plugin-store
+        run: |
+          tag=org.mono.mineradio-lyric-v1.1.32
+          asset=org.mono.mineradio-lyric-1.1.32.mono-plugin
+          gh release create "$tag" "_release_payload/$asset" --target "$(git rev-parse HEAD^)" --draft --latest=false --title '鏃ヨ璇█鍖?1.1.32' --notes '鏇存柊鏃ヨ鐣岄潰缈昏瘧锛屾彃浠?ID 鍜屾潈闄愪笉鍙樸€?
+          test "$(gh release view "$tag" --json assets --jq '.assets[] | select(.name == "org.mono.mineradio-lyric-1.1.32.mono-plugin") | .size')" = "$(wc -c < "_release_payload/$asset" | xargs)"
+          gh release edit "$tag" --draft=false --latest=false
