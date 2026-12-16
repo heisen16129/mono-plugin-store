@@ -1,7 +1,7 @@
 import { build as bundleNode } from 'esbuild';
 import { build as bundleUi } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import { copyFile, cp, mkdir } from 'node:fs/promises';
+import { copyFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
@@ -18,6 +18,3 @@ await bundleUi({
   build: { outDir: output + 'ui', emptyOutDir: true, assetsInlineLimit: 0 },
 });
 await copyFile(new URL('./manifest.json', import.meta.url), output + 'manifest.json');
-await copyFile(new URL('./LICENSE', import.meta.url), output + 'LICENSE');
-await copyFile(new URL('./NOTICE', import.meta.url), output + 'NOTICE');
-await cp(new URL('./licenses', import.meta.url), output + 'licenses', { recursive: true });
