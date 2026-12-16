@@ -86,6 +86,36 @@
       "size": 94532
     },
     {
+      "id": "org.mono.folia-bravais",
+      "name": "Folia Bravais 封面墙",
+      "version": "1.0.28",
+      "minHostVersion": "0.1.8",
+      "apiVersion": 2,
+      "permissions": [
+        "services.call",
+        "services.subscribe",
+        "library.read",
+        "lyrics.local.read",
+        "library.directories.read",
+        "files.read",
+        "playback.read",
+        "playback.control",
+        "playback.queue.write",
+        "favorites.read",
+        "favorites.write",
+        "playlists.read",
+        "playlists.write"
+      ],
+      "author": "chthollyphile 和 Folia 贡献者（原作） · 适配：Mono",
+      "description": "用 Folia 的 Bravais 排布浏览 Mono 本地曲库、文件夹和专辑。",
+      "category": "appearance-tools",
+      "channel": "stable",
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.folia-bravais-v1.0.28/org.mono.folia-bravais-1.0.28.mono-plugin",
+      "sha256": "87e9968754632a1d8e22cb63af03d1644c74c097809cc0693cac8d05742327db",
+      "size": 376328,
+      "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/2f0c015388bf67388015847b5f995ecb7d2bf6f4/plugins/folia-bravais/README.md"
+    },
+    {
       "id": "org.mono.folia-lyrics",
       "name": "Folia 歌词样式",
       "version": "2.0.27",
@@ -154,7 +184,7 @@
     {
       "id": "org.mono.mcp",
       "name": "MCP 服务",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "minHostVersion": "0.1.0",
       "apiVersion": 2,
       "permissions": [
@@ -194,9 +224,10 @@
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.mcp-v1.0.7/org.mono.mcp-1.0.7.mono-plugin",
-      "sha256": "b6607627d6c015378322325b7d38e3c61f2ba5684fe8864a5aa400f439f50b86",
-      "size": 982981
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.mcp-v1.0.8/org.mono.mcp-1.0.8.mono-plugin",
+      "sha256": "5af7b75b82c0496d1d41adfd8201039153943deb67529668c02d79f63c7cf19c",
+      "size": 984255,
+      "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/2f0c015388bf67388015847b5f995ecb7d2bf6f4/plugins/mono-mcp/README.md"
     },
     {
       "id": "org.mono.mineradio-lyric",
@@ -226,7 +257,7 @@
     {
       "id": "org.mono.miot",
       "name": "小爱音箱",
-      "version": "2.1.37",
+      "version": "2.1.38",
       "minHostVersion": "0.1.0",
       "apiVersion": 2,
       "permissions": [
@@ -254,9 +285,10 @@
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.miot-v2.1.37/org.mono.miot-2.1.37.mono-plugin",
-      "sha256": "2940f3cdafd415423e598986ebc18c427a9af3e0f027b83811b5612534e41ac7",
-      "size": 1838241
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.miot-v2.1.38/org.mono.miot-2.1.38.mono-plugin",
+      "sha256": "4f66b134858e24f7def92a0b53088f8a828e5f8348342281f63ef2801a36fb56",
+      "size": 1841515,
+      "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/2f0c015388bf67388015847b5f995ecb7d2bf6f4/plugins/miot/README.md"
     },
     {
       "id": "org.mono.nairocy-kugou",
@@ -372,7 +404,7 @@
     {
       "id": "org.mono.stem-separation",
       "name": "人声 / 伴奏分离",
-      "version": "2.0.12",
+      "version": "2.0.13",
       "minHostVersion": "0.1.0",
       "apiVersion": 2,
       "permissions": [
@@ -388,9 +420,10 @@
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.stem-separation-v2.0.12/org.mono.stem-separation-2.0.12.mono-plugin",
-      "sha256": "900a1a1f74fcd4dd6c1334067e97572fa1450d5532cd16727a492e27bf909ef0",
-      "size": 127916
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.stem-separation-v2.0.13/org.mono.stem-separation-2.0.13.mono-plugin",
+      "sha256": "5dbfa15048f687791203952e723df411ac32cfcea728f15060871909c4794a1b",
+      "size": 128170,
+      "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/2f0c015388bf67388015847b5f995ecb7d2bf6f4/plugins/stem-separation/README.md"
     },
     {
       "id": "org.mono.ui-language-ja",
