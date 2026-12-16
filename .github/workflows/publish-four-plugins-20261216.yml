@@ -15,7 +15,7 @@ jobs:
         run: |
           set -euo pipefail
           git init .
-          git fetch --depth=3 https://github.com/heisen16129/mono-plugin-store.git "$RELEASE_SHA"
+          git fetch --depth=8 https://github.com/heisen16129/mono-plugin-store.git "$RELEASE_SHA"
           git checkout --detach FETCH_HEAD
           cd _release_payload
           sha256sum -c SHA256SUMS
@@ -27,6 +27,7 @@ jobs:
           set -euo pipefail
           base='2f0c015388bf67388015847b5f995ecb7d2bf6f4'
           while IFS='|' read -r id version title notes; do
+            if [[ "$id" != org.mono.stem-separation ]]; then continue; fi
             tag="$id-v$version"
             file="$id-$version.mono-plugin"
             release="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -c --arg tag "$tag" '.[] | select(.tag_name==$tag)')"
@@ -52,3 +53,19 @@ jobs:
               gh api --method PATCH "repos/$GH_REPO/releases/$number" -F draft=false -f make_latest=false --jq '.html_url'
             fi
           done < _release_payload/releases.txt
+      - name: Verify all four releases and publish the marketplace catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: heisen16129/mono-plugin-store
+        run: |
+          set -euo pipefail
+          json="$(gh api "repos/$GH_REPO/releases?per_page=30")"
+          while read -r digest file; do
+            plugin="${file%.mono-plugin}"
+            version="${plugin##*-}"
+            id="${plugin%-*}"
+            tag="$id-v$version"
+            jq -e --arg tag "$tag" --arg file "$file" --arg digest "sha256:$digest" 'any(.[]; .tag_name==$tag and .draft==false and .prerelease==false and any(.assets[]; .name==$file and .digest==$digest))' <<< "$json" >/dev/null
+          done < _release_payload/SHA256SUMS
+          gh auth setup-git
+          git push "https://github.com/$GH_REPO.git" 1229fb054dfada2f20b0d9a3c5777e0e576ffeaf:refs/heads/master
