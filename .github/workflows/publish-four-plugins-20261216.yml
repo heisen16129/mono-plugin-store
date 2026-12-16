@@ -25,7 +25,7 @@ jobs:
           GH_REPO: heisen16129/mono-plugin-store
         run: |
           set -euo pipefail
-          base="$(git rev-parse HEAD^^)"
+          base='2f0c015388bf67388015847b5f995ecb7d2bf6f4'
           while IFS='|' read -r id version title notes; do
             tag="$id-v$version"
             file="$id-$version.mono-plugin"
@@ -35,7 +35,17 @@ jobs:
               release="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -c --arg tag "$tag" '.[] | select(.tag_name==$tag)')"
             fi
             expected="sha256:$(sha256sum "_release_payload/$file" | cut -d' ' -f1)"
-            actual="$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest' <<< "$release")"
+            number="$(jq -r '.id' <<< "$release")"
+            if [[ "$(jq -r '.draft' <<< "$release")" == true ]] && ! jq -e --arg file "$file" '.assets | any(.name==$file)' <<< "$release" >/dev/null; then
+              gh api --method POST "https://uploads.github.com/repos/$GH_REPO/releases/$number/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "_release_payload/$file" --jq '.name'
+            fi
+            for attempt in 1 2 3 4; do
+              release="$(gh api "repos/$GH_REPO/releases/$number")"
+              actual="$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest // empty' <<< "$release")"
+              [[ -n "$actual" ]] && break
+              sleep 4
+            done
+            echo "$tag: expected $expected; received $actual"
             test "$actual" = "$expected"
             if [[ "$(jq -r '.draft' <<< "$release")" == true ]]; then
               number="$(jq -r '.id' <<< "$release")"
