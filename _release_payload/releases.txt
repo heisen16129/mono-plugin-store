@@ -1,0 +1,4 @@
+org.mono.folia-bravais|1.0.28|Folia Bravais 封面墙 1.0.28|整窗主页需要支持 shell.home-layout 的 Mono 主程序（40fb102 或包含同等改动的版本）。保留 Folia 原作者署名和 AGPL-3.0。
+org.mono.miot|2.1.38|小爱音箱 2.1.38|适配新版 Mono 插件页面就绪流程。原作者：hanxi / Songloft；Mono 移植。安装包附许可证和第三方署名。
+org.mono.mcp|1.0.8|MCP 服务 1.0.8|适配新版 Mono 插件页面就绪流程。
+org.mono.stem-separation|2.0.13|人声 / 伴奏分离 2.0.13|适配新版 Mono 插件页面就绪流程，应用主题后通知宿主显示页面。

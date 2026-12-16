@@ -1,0 +1,44 @@
+name: Publish verified Mono plugins 2026-12-16
+on:
+  push:
+    branches: [release-four-plugins-20261216]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch and verify package files
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=3 https://github.com/heisen16129/mono-plugin-store.git "$RELEASE_SHA"
+          git checkout --detach FETCH_HEAD
+          cd _release_payload
+          sha256sum -c SHA256SUMS
+      - name: Publish verified plugin releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: heisen16129/mono-plugin-store
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD^^)"
+          while IFS='|' read -r id version title notes; do
+            tag="$id-v$version"
+            file="$id-$version.mono-plugin"
+            release="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -c --arg tag "$tag" '.[] | select(.tag_name==$tag)')"
+            if [[ -z "$release" ]]; then
+              gh release create "$tag" "_release_payload/$file" --target "$base" --draft --latest=false --title "$title" --notes "$notes"
+              release="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -c --arg tag "$tag" '.[] | select(.tag_name==$tag)')"
+            fi
+            expected="sha256:$(sha256sum "_release_payload/$file" | cut -d' ' -f1)"
+            actual="$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest' <<< "$release")"
+            test "$actual" = "$expected"
+            if [[ "$(jq -r '.draft' <<< "$release")" == true ]]; then
+              number="$(jq -r '.id' <<< "$release")"
+              gh api --method PATCH "repos/$GH_REPO/releases/$number" -F draft=false -f make_latest=false --jq '.html_url'
+            fi
+          done < _release_payload/releases.txt
