@@ -23,7 +23,7 @@
     {
       "id": "org.mono.apple-music-lyrics",
       "name": "Apple Music 歌词",
-      "version": "3.0.29",
+      "version": "3.0.30",
       "minHostVersion": "0.1.0",
       "apiVersion": 2,
       "permissions": [
@@ -40,9 +40,10 @@
       "iconWebp": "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",
       "category": "lyrics-backgrounds",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.apple-music-lyrics-v3.0.29/org.mono.apple-music-lyrics-3.0.29.mono-plugin",
-      "sha256": "760e776f33a025e777d5f85f0441e412a7c567197d394c2893036ef5b53808f4",
-      "size": 499128
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.apple-music-lyrics-v3.0.30/org.mono.apple-music-lyrics-3.0.30.mono-plugin",
+      "sha256": "43f9dc65b6d7583d1a9ca9361e0a323ea5619fad48bc6f4a99b9636e25cda7f9",
+      "size": 499056,
+      "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/b6d25d33ab54d53fd7c4d6f7d77e90dd10468620/plugins/apple-music-lyrics/README.md"
     },
     {
       "id": "org.mono.aq-lyrics",
@@ -118,7 +119,7 @@
     {
       "id": "org.mono.folia-lyrics",
       "name": "Folia 歌词样式",
-      "version": "2.0.27",
+      "version": "2.0.28",
       "minHostVersion": "0.1.0",
       "apiVersion": 2,
       "permissions": [
@@ -139,9 +140,10 @@
       "iconWebp": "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",
       "category": "lyrics-backgrounds",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.folia-lyrics-v2.0.27/org.mono.folia-lyrics-2.0.27.mono-plugin",
-      "sha256": "472c2b19ef5363c3d0ca973a097cfa6b5e4a035e5bf8dd104f345375750296c2",
-      "size": 13179511
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.folia-lyrics-v2.0.28/org.mono.folia-lyrics-2.0.28.mono-plugin",
+      "sha256": "cf32d88d77ec47e3d253b20730a58cbc1b92c2069a304d54939809629366872d",
+      "size": 13182354,
+      "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/b6d25d33ab54d53fd7c4d6f7d77e90dd10468620/plugins/folia-lyrics/README.md"
     },
     {
       "id": "org.mono.gdstudio",
