@@ -98,4 +98,3 @@ test('a live stage reads lyrics once, then handles clock and track events withou
     globalThis.requestAnimationFrame = prevRaf; globalThis.cancelAnimationFrame = prevCancel;
   }
 });
-

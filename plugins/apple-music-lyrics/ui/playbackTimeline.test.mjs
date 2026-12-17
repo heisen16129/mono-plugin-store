@@ -38,4 +38,3 @@ test('matches equivalent Windows sources without merging distinct remote IDs', (
   assert.equal(sameSource('D:\\Music\\A.mp3', 'd:/music/a.mp3'), true);
   assert.equal(sameSource('plugin://provider/A', 'plugin://provider/a'), false);
 });
-
