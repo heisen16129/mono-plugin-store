@@ -1,0 +1,55 @@
+name: Promote Folia Bravais and MCP to stable
+on:
+  push:
+    branches: [release-stable-folia-mcp-20261217]
+permissions:
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      RELEASE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: heisen16129/mono-plugin-store
+    steps:
+      - name: Fetch the catalog update
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=8 https://github.com/heisen16129/mono-plugin-store.git "$RELEASE_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Validate existing public release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          while read -r entry; do
+            id=$(jq -r .id <<<"$entry")
+            version=$(jq -r .version <<<"$entry")
+            file=$(jq -r .file <<<"$entry")
+            digest="sha256:$(jq -r .sha256 <<<"$entry")"
+            size=$(jq -r .size <<<"$entry")
+            tag="$id-v$version"
+            gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg file "$file" --arg digest "$digest" --argjson size "$size" '.draft == false and any(.assets[]; .name == $file and .digest == $digest and .size == $size)'
+          done < <(jq -c '.[]' _release_promote_20261217.json)
+      - name: Promote both releases without replacing assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          while read -r entry; do
+            id=$(jq -r .id <<<"$entry")
+            version=$(jq -r .version <<<"$entry")
+            file=$(jq -r .file <<<"$entry")
+            digest="sha256:$(jq -r .sha256 <<<"$entry")"
+            notes=$(jq -r .notes <<<"$entry")
+            tag="$id-v$version"
+            number=$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq .id)
+            gh api --method PATCH "repos/$GH_REPO/releases/$number" -F prerelease=false -f body="$notes" -f make_latest=false | jq -e --arg file "$file" --arg digest "$digest" '.prerelease == false and .draft == false and any(.assets[]; .name == $file and .digest == $digest)'
+          done < <(jq -c '.[]' _release_promote_20261217.json)
+      - name: Update the stable marketplace catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git push "https://github.com/$GH_REPO.git" dfb6b7298618c656517b069d332c970a76c60a84:refs/heads/master

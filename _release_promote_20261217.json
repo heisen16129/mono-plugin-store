@@ -1,0 +1,24 @@
+[
+  {
+    "directory": "folia-bravais",
+    "id": "org.mono.folia-bravais",
+    "version": "1.1.14",
+    "file": "org.mono.folia-bravais-1.1.14.mono-plugin",
+    "preview": true,
+    "title": "Folia Bravais 封面墙 1.1.14",
+    "notes": "按 Folia 原版在打开和关闭歌词时淡出／淡入封面墙，并改进搜索、队列、透光与集合信息栏。需要包含 page.lyrics 接口与新版插件设置的 Mono 0.1.9 或更新版本。",
+    "sha256": "9b128101e658a1f6ba7abe18fe856a99cf35b7156d7a3b576cc6f379c73deedb",
+    "size": 537823
+  },
+  {
+    "directory": "mono-mcp",
+    "id": "org.mono.mcp",
+    "version": "1.0.9",
+    "file": "org.mono.mcp-1.0.9.mono-plugin",
+    "preview": true,
+    "title": "MCP 服务 1.0.9",
+    "notes": "系统设置使用 Mono 原生折叠卡片，保留插件自己的服务面板。需要支持 settingsCard 的 Mono 0.1.9 或更新版本。",
+    "sha256": "e0466cb495d3087c48500763e9189f1d0eb0e1ab720e995db5ff84dd4b4f7c4b",
+    "size": 982568
+  }
+]
