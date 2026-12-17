@@ -1,0 +1,58 @@
+name: Publish verified Mono plugins 2026-12-17
+on:
+  push:
+    branches: [release-plugins-20261217-lyrics-api]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      RELEASE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: heisen16129/mono-plugin-store
+    steps:
+      - name: Verify packages and publish GitHub releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=5 "https://github.com/$GH_REPO.git" "$RELEASE_SHA"
+          git checkout --detach FETCH_HEAD
+          (cd _release_payload && sha256sum -c SHA256SUMS)
+          while read -r row; do
+            id=$(jq -r .id <<<"$row")
+            version=$(jq -r .version <<<"$row")
+            tag="$id-v$version"
+            file=$(jq -r .file <<<"$row")
+            title=$(jq -r .title <<<"$row")
+            notes=$(jq -r .notes <<<"$row")
+            preview=$(jq -r .preview <<<"$row")
+            expected="sha256:$(jq -r .sha256 <<<"$row")"
+            release="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -c --arg tag "$tag" '.[] | select(.tag_name==$tag)')"
+            if [[ -z "$release" ]]; then
+              flags=()
+              if [[ "$preview" == true ]]; then flags+=(--prerelease); fi
+              gh release create "$tag" --target b6d25d33ab54d53fd7c4d6f7d77e90dd10468620 --draft --latest=false --title "$title" --notes "$notes" "${flags[@]}"
+              release="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -c --arg tag "$tag" '.[] | select(.tag_name==$tag)')"
+            fi
+            number="$(jq -r .id <<< "$release")"
+            if [[ "$(jq -r .draft <<< "$release")" == true ]] && ! jq -e --arg file "$file" '.assets | any(.name==$file)' <<< "$release" >/dev/null; then
+              gh api --method POST "https://uploads.github.com/repos/$GH_REPO/releases/$number/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "_release_payload/$file" --jq '.name'
+            fi
+            actual=""
+            for attempt in 1 2 3 4; do
+              release="$(gh api "repos/$GH_REPO/releases/$number")"
+              actual="$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest // empty' <<< "$release")"
+              [[ -n "$actual" ]] && break
+              sleep 4
+            done
+            test "$actual" = "$expected"
+            if [[ "$(jq -r .draft <<< "$release")" == true ]]; then
+              gh api --method PATCH "repos/$GH_REPO/releases/$number" -F draft=false -F prerelease="$preview" -f make_latest=false --jq '.html_url'
+            fi
+            gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg file "$file" --arg digest "$expected" --argjson preview "$preview" '.draft == false and .prerelease == $preview and any(.assets[]; .name == $file and .digest == $digest)'
+          done < <(jq -c '.[]' _release_payload/releases.json)
+          gh auth setup-git
+          git push "https://github.com/$GH_REPO.git" df2b3dbef1f7b03f0cf958c679485f3b2160ccd9:refs/heads/master
