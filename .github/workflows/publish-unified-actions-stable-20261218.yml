@@ -22,9 +22,9 @@ jobs:
           git init -q .
           git fetch -q --depth=15 "https://github.com/$GH_REPO.git" "$RELEASE_SHA"
           git checkout -q --detach FETCH_HEAD
-          source="$(cat _release_payload/source-commit.txt)"
-          phase=verify-master-base
-          [[ "$(git ls-remote "https://github.com/$GH_REPO.git" refs/heads/master | cut -f1)" == "$(git rev-parse "$source^")" ]]
+          source="$(tr -d '\r\n' < _release_payload/source-commit.txt)"
+          phase=verify-source
+          git merge-base --is-ancestor "$source" "$RELEASE_SHA"
           phase=verify-checksums
           (cd _release_payload && sha256sum -c SHA256SUMS)
           while IFS=$'\t' read -r id version title file; do
