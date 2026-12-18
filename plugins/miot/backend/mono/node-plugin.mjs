@@ -4,6 +4,7 @@ import { startMiotServer } from './server.mjs';
 import { createMiotCatalog } from './catalog-v2.mjs';
 import { connectMiotMedia } from './media-v2.mjs';
 import { createMiotArtwork } from './artwork-v2.mjs';
+import { registerMiotPlayerAction } from './player-action.mjs';
 
 // The concrete entry supplies the remaining legacy catalog operations.
 export function createMiotPlugin(connectOperations) {
@@ -40,6 +41,7 @@ export function createMiotPlugin(connectOperations) {
             required: ['status', 'body'], additionalProperties: false },
         } },
       });
+      await registerMiotPlayerAction(ctx);
     },
   };
 }

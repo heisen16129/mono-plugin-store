@@ -3,11 +3,13 @@ import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { Environment } from './environment.mjs';
 import { Jobs } from './jobs.mjs';
+import { registerStemCardMenu } from './card-menu.mjs';
 import contract from '../control.json' with { type: 'json' };
 
 export default {
   inject: ['remote', 'mono.host'],
   async apply(ctx) {
+    await registerStemCardMenu(ctx);
     const data = join(homedir(), '.mono', 'plugin-data', 'org.mono.stem-separation');
     mkdirSync(data, { recursive: true });
     const config = async () => (await ctx.get('mono.host').request('config.get', {})).value;

@@ -1,4 +1,4 @@
-import { createHash, createCipheriv, randomBytes } from 'node:crypto';
+import { createHash, createCipheriv, randomBytes, webcrypto } from 'node:crypto';
 
 // The upstream MIoT implementation expects QuickJS's binary crypto helpers.
 export function installCompat() {
@@ -21,7 +21,9 @@ export function installCompat() {
     }
     return output;
   };
-  Object.defineProperty(globalThis, 'crypto', { configurable: true, value: {
+  // Extend the actual Crypto object so Web Crypto brand checks and methods still work.
+  const nativeCrypto = globalThis.crypto ?? webcrypto;
+  Object.assign(nativeCrypto, {
     randomBytes, md5: value => hash('md5', value), sha1: value => hash('sha1', value),
     sha256Bytes: value => createHash('sha256').update(bytes(value)).digest(), rc4,
     aesEncrypt(value, mode, key, iv) {
@@ -29,7 +31,8 @@ export function installCompat() {
       const cipher = createCipheriv(`aes-${key.length * 8}-${mode}`, key, bytes(iv));
       return Buffer.concat([cipher.update(bytes(value)), cipher.final()]);
     },
-  } });
+  });
+  if (!globalThis.crypto) Object.defineProperty(globalThis, 'crypto', { configurable: true, value: nativeCrypto });
   globalThis.__go_buffer_from = (value, encoding) => Buffer.from(value, encoding).toString('hex');
   globalThis.__go_buffer_to_string = (value, encoding) => Buffer.from(value, 'hex').toString(encoding);
   const nativeFetch = globalThis.fetch;

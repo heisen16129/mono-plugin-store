@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重复歌曲检查</title>
+<link rel="stylesheet" href="./styles.css">
+<main>
+  <header>
+    <h1>重复歌曲检查</h1>
+    <button id="scan" class="primary" disabled>扫描曲库</button>
+  </header>
+  <div class="scan-results">
+    <p id="status" role="status" aria-live="polite">正在连接 Mono…</p>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <div id="filters" role="group" aria-label="显示版本" hidden>
+      <button id="all" aria-pressed="true">全部版本</button>
+      <button id="duplicates" aria-pressed="false">仅重复版本</button>
+    </div>
+    <div id="results"></div>
+  </div>
+</main>
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+  <h2 id="delete-title">删除歌曲</h2>
+  <p>将直接删除音频和这首歌独用的歌词、封面。共用文件会保留。</p>
+  <p id="delete-path" class="path"></p>
+  <div class="operations">
+    <button id="delete-cancel" autofocus>取消</button>
+    <button id="delete-confirm" class="danger">永久删除</button>
+  </div>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+</html>

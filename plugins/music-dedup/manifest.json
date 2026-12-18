@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "org.mono.music-dedup",
+  "name": "重复歌曲检查",
+  "author": "Music Dedup",
+  "description": "扫描已导入的本地歌曲，按音质比较重复版本并定位文件。",
+  "version": "1.1.5",
+  "minHostVersion": "0.1.11",
+  "dataVersion": 1,
+  "permissions": ["runtime.node.execute", "services.call", "services.subscribe", "library.read", "library.tracks.delete", "tracks.metadata.read", "files.directory.open"],
+  "modules": [
+    {
+      "id": "service",
+      "runtime": "node",
+      "entry": "entry.mjs",
+      "required": true,
+      "serviceMode": "generic",
+      "privateServices": {"org.mono.music-dedup.scan": ["page"]},
+      "provides": [{"serviceId": "org.mono.music-dedup.scan", "version": "1.0.0"}],
+      "requires": [{"serviceId": "mono.library-host-service", "version": "^1.0.0"}, {"serviceId": "mono.plugin-manager-host-service", "version": "^1.0.0", "optional": true}]
+    },
+    {
+      "id": "page",
+      "runtime": "isolated-web",
+      "entry": "ui/index.html",
+      "required": true,
+      "requires": [
+        {"serviceId": "org.mono.music-dedup.scan", "version": "^1.0.0"},
+        {"serviceId": "mono.library-host-service", "version": "^1.0.0"},
+        {"serviceId": "mono.track-info-host-service", "version": "^1.0.0"},
+        {"serviceId": "mono.plugin-manager.web.service", "version": "^1.1.0", "optional": true},
+        {"serviceId": "mono.file-operations-host-service", "version": "^1.0.0"}
+      ],
+      "uiSlots": [
+        {"id": "content", "slot": "main.page", "kind": "keyed", "label": "重复歌曲检查", "view": "page"}
+      ]
+    }
+  ]
+}
