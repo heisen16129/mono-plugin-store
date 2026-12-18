@@ -1,0 +1,26 @@
+name: Correct Whale 1.0.1 release title
+on:
+  push:
+    branches: [release-title-whale-20261218]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_REPO: heisen16129/mono-plugin-store
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Change only the release title
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=org.mono.whale-v1.0.1
+          title='未至之境 1.0.1'
+          digest='sha256:f67165f85a6ce8236c81468160b4acf431a651a028184ad5256ca05b9f563150'
+          old="$(gh api "repos/$GH_REPO/releases/tags/$tag")"
+          jq -e --arg digest "$digest" '.draft == false and .prerelease == false and any(.assets[]; .name == "org.mono.whale-1.0.1.mono-plugin" and .digest == $digest)' <<<"$old" >/dev/null
+          id=$(jq -er .id <<<"$old")
+          new="$(gh api --method PATCH "repos/$GH_REPO/releases/$id" -f name="$title")"
+          jq -e --arg title "$title" --argjson old "$old" '.name == $title and .tag_name == $old.tag_name and .body == $old.body and .assets == $old.assets and .prerelease == $old.prerelease and .draft == $old.draft' <<<"$new" >/dev/null
