@@ -1,0 +1,30 @@
+[
+  {
+    "id": "org.mono.music-dedup",
+    "plugin": "music-dedup",
+    "version": "1.1.6",
+    "title": "重复歌曲检查 1.1.6",
+    "file": "org.mono.music-dedup-1.1.6.mono-plugin"
+  },
+  {
+    "id": "org.mono.stem-separation",
+    "plugin": "stem-separation",
+    "version": "2.0.16",
+    "title": "人声 / 伴奏分离 2.0.16",
+    "file": "org.mono.stem-separation-2.0.16.mono-plugin"
+  },
+  {
+    "id": "org.mono.folia-bravais",
+    "plugin": "folia-bravais",
+    "version": "1.1.19",
+    "title": "Folia Bravais 封面墙 1.1.19",
+    "file": "org.mono.folia-bravais-1.1.19.mono-plugin"
+  },
+  {
+    "id": "org.mono.miot",
+    "plugin": "miot",
+    "version": "2.1.41",
+    "title": "小爱音箱 2.1.41",
+    "file": "org.mono.miot-2.1.41.mono-plugin"
+  }
+]

@@ -1,0 +1,86 @@
+name: Publish unified-action Mono plugin stable releases
+on:
+  push:
+    branches: [publish-unified-actions-stable-20261218]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: heisen16129/mono-plugin-store
+      RELEASE_SHA: ${{ github.sha }}
+    steps:
+      - name: Verify release input, publish stable releases, and verify public files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          phase=fetch
+          trap 'echo "::error title=Stable release failed::Phase: $phase (line $LINENO)"' ERR
+          git init -q .
+          git fetch -q --depth=15 "https://github.com/$GH_REPO.git" "$RELEASE_SHA"
+          git checkout -q --detach FETCH_HEAD
+          source="$(cat _release_payload/source-commit.txt)"
+          phase=verify-master-base
+          [[ "$(git ls-remote "https://github.com/$GH_REPO.git" refs/heads/master | cut -f1)" == "$(git rev-parse "$source^")" ]]
+          phase=verify-checksums
+          (cd _release_payload && sha256sum -c SHA256SUMS)
+          while IFS=$'\t' read -r id version title file; do
+            tag="$id-v$version"
+            phase="prepare $tag"
+            expected="sha256:$(sha256sum "_release_payload/$file" | cut -d' ' -f1)"
+            notes='Uses the unified plugin action registration service and directly invokes the handler registered for its existing slot. Requires a Mono host build with the new action registration service. Install the updated host first.'
+            record="$(gh api "repos/$GH_REPO/releases/tags/$tag" 2>/dev/null || true)"
+            if [[ -z "$record" ]]; then
+              record="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -cs --arg tag "$tag" '[.[][] | select(.tag_name==$tag)] | first // {}')"
+            fi
+            if ! jq -e '.id' <<<"$record" >/dev/null; then
+              record="$(gh api --method POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish="$source" -f name="$title" -f body="$notes" -F draft=true -F prerelease=false -f make_latest=false)"
+            fi
+            number="$(jq -er '.id' <<<"$record")"
+            phase="upload $tag"
+            if ! jq -e --arg name "$file" '.assets | any(.name==$name)' <<<"$record" >/dev/null; then
+              jq -e '.draft==true' <<<"$record" >/dev/null
+              gh api --method POST "https://uploads.github.com/repos/$GH_REPO/releases/$number/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "_release_payload/$file" --jq '.name'
+            fi
+            phase="verify attachment $tag"
+            actual=''
+            for attempt in 1 2 3 4 5; do
+              record="$(gh api "repos/$GH_REPO/releases/$number")"
+              actual="$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest // empty' <<<"$record")"
+              [[ -n "$actual" ]] && break
+              sleep 3
+            done
+            [[ "$actual" == "$expected" ]]
+            printf '%s\t%s\t%s\t%s\t%s\n' "$id" "$tag" "$file" "$number" "$expected" >> "$RUNNER_TEMP/approved.tsv"
+          done < <(jq -r '.[] | [.id,.version,.title,.file] | @tsv' _release_payload/release-plan.json)
+          while IFS=$'\t' read -r id tag file number expected; do
+            phase="publish stable $tag"
+            record="$(gh api "repos/$GH_REPO/releases/$number")"
+            if jq -e '.draft==true or .prerelease==true' <<<"$record" >/dev/null; then
+              latest=false
+              [[ "$id" != org.mono.miot ]] || latest=true
+              gh api --method PATCH "repos/$GH_REPO/releases/$number" -F draft=false -F prerelease=false -f make_latest="$latest" --jq '.html_url'
+            fi
+            record="$(gh api "repos/$GH_REPO/releases/$number")"
+            jq -e --arg file "$file" --arg digest "$expected" '.draft==false and .prerelease==false and any(.assets[]; .name==$file and .digest==$digest)' <<<"$record" >/dev/null
+            phase="verify public download $tag"
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors --max-time 22 "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$RUNNER_TEMP/$file"
+            cmp "_release_payload/$file" "$RUNNER_TEMP/$file"
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors --max-time 22 "https://raw.githubusercontent.com/$GH_REPO/$source/plugins/${id#org.mono.}/README.md" -o "$RUNNER_TEMP/$id-readme.md"
+          done < "$RUNNER_TEMP/approved.tsv"
+          echo "MONO_PLUGIN_SOURCE=$source" >> "$GITHUB_ENV"
+      - name: Update stable marketplace after confirming every public attachment
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add -q --detach "$RUNNER_TEMP/store" "$MONO_PLUGIN_SOURCE"
+          python _release_payload/update-catalog.py "$RUNNER_TEMP/store" "$RUNNER_TEMP" "$MONO_PLUGIN_SOURCE"
+          cd "$RUNNER_TEMP/store"
+          git diff --check
+          git add catalog.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish four unified-action versions in the stable marketplace'
+          gh auth setup-git
+          git push "https://github.com/$GH_REPO.git" HEAD:refs/heads/master
