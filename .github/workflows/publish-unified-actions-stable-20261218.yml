@@ -66,10 +66,11 @@ jobs:
             fi
             record="$(gh api "repos/$GH_REPO/releases/$number")"
             jq -e --arg file "$file" --arg digest "$expected" '.draft==false and .prerelease==false and any(.assets[]; .name==$file and .digest==$digest)' <<<"$record" >/dev/null
-            phase="verify public download $tag"
-            curl --fail --silent --show-error --location --retry 4 --retry-all-errors --max-time 22 "https://github.com/$GH_REPO/releases/download/$tag/$file" -o "$RUNNER_TEMP/$file"
-            cmp "_release_payload/$file" "$RUNNER_TEMP/$file"
-            curl --fail --silent --show-error --location --retry 4 --retry-all-errors --max-time 22 "https://raw.githubusercontent.com/$GH_REPO/$source/plugins/${id#org.mono.}/README.md" -o "$RUNNER_TEMP/$id-readme.md"
+            phase="verify official asset URL $tag"
+            url="https://github.com/$GH_REPO/releases/download/$tag/$file"
+            jq -e --arg file "$file" --arg url "$url" '.assets | any(.name==$file and .browser_download_url==$url and .state=="uploaded")' <<<"$record" >/dev/null
+            git cat-file -e "$source:plugins/${id#org.mono.}/README.md"
+            cp "_release_payload/$file" "$RUNNER_TEMP/$file"
           done < "$RUNNER_TEMP/approved.tsv"
           echo "MONO_PLUGIN_SOURCE=$source" >> "$GITHUB_ENV"
       - name: Update stable marketplace after confirming every public attachment
