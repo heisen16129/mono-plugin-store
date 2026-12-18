@@ -29,7 +29,6 @@ jobs:
           [[ "$expected_master" == "$base" ]]
           phase=package-checksums
           (cd _release_payload && sha256sum -c SHA256SUMS)
-          jq -r '.[] | [.id,.version,.title,.file] | @tsv' _release_payload/release-plan.json |
           while IFS=$'\t' read -r id version title file; do
             tag="$id-v$version"
             phase="release $tag"
@@ -44,15 +43,17 @@ jobs:
             notes="$feature"$'\n\n'"Preview: requires a Mono build that includes the new host services. The existing stable marketplace versions are unchanged."
             record="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -cs --arg tag "$tag" '[.[][] | select(.tag_name==$tag)] | first // {}')"
             if ! jq -e '.id' <<<"$record" >/dev/null; then
-              gh release create "$tag" --target "$source" --draft --prerelease --latest=false --title "$title" --notes "$notes"
-              record="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -cs --arg tag "$tag" '[.[][] | select(.tag_name==$tag)] | first // {}')"
+              phase="create release $tag"
+              record="$(gh api --method POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish="$source" -f name="$title" -f body="$notes" -F draft=true -F prerelease=true -f make_latest=false)"
             fi
-            phase="upload and digest $tag"
+            phase="lookup release id $tag"
             release_id="$(jq -er '.id' <<<"$record")"
+            phase="upload $tag"
             if ! jq -e --arg file "$file" '.assets | any(.name==$file)' <<<"$record" >/dev/null; then
               jq -e '.draft==true' <<<"$record" >/dev/null
               gh api --method POST "https://uploads.github.com/repos/$GH_REPO/releases/$release_id/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "_release_payload/$file" --jq '.name'
             fi
+            phase="verify digest $tag"
             for attempt in 1 2 3 4 5; do
               record="$(gh api "repos/$GH_REPO/releases/$release_id")"
               actual="$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest // empty' <<<"$record")"
@@ -60,6 +61,7 @@ jobs:
               sleep 3
             done
             [[ "$actual" == "$expected" ]]
+            phase="publish $tag"
             if jq -e '.draft==true' <<<"$record" >/dev/null; then
               gh api --method PATCH "repos/$GH_REPO/releases/$release_id" -F draft=false -F prerelease=true -f make_latest=false --jq '.html_url'
             fi
@@ -70,7 +72,7 @@ jobs:
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$url" -o "$RUNNER_TEMP/$file"
             cmp "_release_payload/$file" "$RUNNER_TEMP/$file"
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors "https://raw.githubusercontent.com/$GH_REPO/$source/plugins/${id#org.mono.}/README.md" -o "$RUNNER_TEMP/$id-readme.md"
-          done
+          done < <(jq -r '.[] | [.id,.version,.title,.file] | @tsv' _release_payload/release-plan.json)
           echo "MONO_PLUGIN_SOURCE=$source" >> "$GITHUB_ENV"
       - name: Update experimental marketplace without changing stable listings
         shell: bash
