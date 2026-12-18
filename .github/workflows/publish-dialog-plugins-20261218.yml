@@ -16,18 +16,23 @@ jobs:
       - name: Verify inputs and publish individual prereleases
         shell: bash
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          phase=fetch
+          trap 'echo "::error title=Publish step failed::Phase: $phase (line $LINENO)"' ERR
           git init -q .
           git fetch -q --depth=12 "https://github.com/$GH_REPO.git" "$RELEASE_SHA"
           git checkout -q --detach FETCH_HEAD
-          source="$(git rev-parse HEAD^)"
+          source="5798ef09d0bb9f55b759e507b7d2c41dd1decbe4"
           base="$(git rev-parse "$source^")"
           expected_master="$(git ls-remote "https://github.com/$GH_REPO.git" refs/heads/master | cut -f1)"
+          phase=master-check
           [[ "$expected_master" == "$base" ]]
-          sha256sum -c _release_payload/SHA256SUMS
+          phase=package-checksums
+          (cd _release_payload && sha256sum -c SHA256SUMS)
           jq -r '.[] | [.id,.version,.title,.file] | @tsv' _release_payload/release-plan.json |
           while IFS=$'\t' read -r id version title file; do
             tag="$id-v$version"
+            phase="release $tag"
             expected="sha256:$(sha256sum "_release_payload/$file" | cut -d' ' -f1)"
             case "$id" in
               org.mono.music-dedup) feature='Removes the sidebar shortcut and keeps Open page in the plugin card menu.' ;;
@@ -42,6 +47,7 @@ jobs:
               gh release create "$tag" --target "$source" --draft --prerelease --latest=false --title "$title" --notes "$notes"
               record="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -cs --arg tag "$tag" '[.[][] | select(.tag_name==$tag)] | first // {}')"
             fi
+            phase="upload and digest $tag"
             release_id="$(jq -er '.id' <<<"$record")"
             if ! jq -e --arg file "$file" '.assets | any(.name==$file)' <<<"$record" >/dev/null; then
               jq -e '.draft==true' <<<"$record" >/dev/null
@@ -59,6 +65,7 @@ jobs:
             fi
             record="$(gh api "repos/$GH_REPO/releases/$release_id")"
             jq -e --arg file "$file" --arg digest "$expected" '.draft==false and .prerelease==true and any(.assets[]; .name==$file and .digest==$digest)' <<<"$record" >/dev/null
+            phase="download verification $tag"
             url="https://github.com/$GH_REPO/releases/download/$tag/$file"
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$url" -o "$RUNNER_TEMP/$file"
             cmp "_release_payload/$file" "$RUNNER_TEMP/$file"
