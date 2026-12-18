@@ -1,32 +1,21 @@
-const ACTIONS = 'mono.player-actions-host-service';
-const DIALOG = 'mono.page-dialog-host-service';
+const callbackService = 'org.mono.miot.ui-actions';
 
 export async function registerMiotPlayerAction(ctx) {
-  const player = await ctx.remote.$mount({
-    namespace: ACTIONS, methods: ['registerPlayerAction'], events: ['playerActionInvoked'],
+  const target = await ctx.remote.$mount({ namespace: 'mono.page-dialog-host-service', methods: ['openPageDialog'] });
+  ctx.provide(callbackService, {
+    openSpeaker: async ({ interactionId }) => {
+      await target.openPageDialog({ pageId: 'page', interactionId });
+      return null;
+    },
   });
-  let dialog;
-  let subscription;
-  let stopped = false;
-  let closed;
-  function close() {
-    stopped = true;
-    return closed ??= (async () => {
-      if (subscription) await Promise.allSettled([subscription.close()]);
-      await Promise.allSettled([player.$close(), dialog?.$close()]);
-    })();
-  }
-  try {
-    dialog = await ctx.remote.$mount({ namespace: DIALOG, methods: ['openPageDialog'] });
-    subscription = await player.$subscribe('playerActionInvoked', async event => {
-      if (stopped || event?.actionId !== 'speaker' || typeof event.interactionId !== 'string') return;
-      try { await dialog.openPageDialog({ pageId: 'page', interactionId: event.interactionId }); }
-      catch (error) { if (!stopped) console.warn('[miot] Could not open the speaker panel', error); }
-    });
-    await player.registerPlayerAction({ id: 'speaker', label: '小爱音箱', icon: 'speaker', order: 70 });
-    ctx.effect(() => close);
-  } catch (error) {
-    await close();
-    throw error;
-  }
+  ctx.remote.expose({
+    namespace: callbackService, service: callbackService, version: '1.0.0',
+    methods: { openSpeaker: {
+      input: { type: 'object', properties: { interactionId: { type: 'string', minLength: 36, maxLength: 36 } },
+        required: ['interactionId'], additionalProperties: false },
+      output: { type: 'null' },
+    } },
+  });
+  const actions = await ctx.remote.$mount({ namespace: 'mono.plugin-actions-host-service', methods: ['registerAction'] });
+  await actions.registerAction({ slot: 'player.actions', id: 'speaker', label: '\u5c0f\u7231\u97f3\u7bb1', icon: 'speaker', order: 70, handler: { serviceId: callbackService, method: 'openSpeaker' } });
 }

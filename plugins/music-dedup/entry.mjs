@@ -2,6 +2,28 @@ import { stat } from 'node:fs/promises';
 import { groupTracks } from './group.mjs';
 
 const service = 'org.mono.music-dedup.scan';
+const callbackService = 'org.mono.music-dedup.ui-actions';
+
+export async function registerMusicDedupAction(ctx) {
+  const target = await ctx.remote.$mount({ namespace: 'mono.plugin-manager-host-service', methods: ['openPackage'] });
+  ctx.provide(callbackService, {
+    openPage: async () => {
+      await target.openPackage({ pageId: 'page' });
+      return null;
+    },
+  });
+  ctx.remote.expose({
+    namespace: callbackService, service: callbackService, version: '1.0.0',
+    methods: { openPage: {
+      input: { type: 'object', properties: { interactionId: { type: 'string', minLength: 36, maxLength: 36 } },
+        required: ['interactionId'], additionalProperties: false },
+      output: { type: 'null' },
+    } },
+  });
+  const actions = await ctx.remote.$mount({ namespace: 'mono.plugin-actions-host-service', methods: ['registerAction'] });
+  await actions.registerAction({ slot: 'plugins.card-actions', id: 'open', label: '打开页面', handler: { serviceId: callbackService, method: 'openPage' } });
+}
+
 
 export async function readCreationTimes(groups) {
   const rows = groups.flat();
@@ -21,20 +43,7 @@ export default {
   name: 'music-dedup',
   inject: ['remote'],
   async apply(ctx) {
-    // The menu is registered by this running plugin, not by its manifest.
-    try {
-      const manager = await ctx.remote.$mount({
-        namespace: 'mono.plugin-manager-host-service',
-        methods: ['registerCardAction', 'openPackage'],
-        events: ['cardActionInvoked'],
-      });
-      await manager.$subscribe('cardActionInvoked', async ({ actionId }) => {
-        if (actionId === 'open') await manager.openPackage({ pageId: 'page' });
-      });
-      await manager.registerCardAction({ id: 'open', label: '打开页面' });
-    } catch (error) {
-      console.warn('Music Dedup card menu is unavailable:', error?.message ?? String(error));
-    }
+    await registerMusicDedupAction(ctx);
     ctx.provide(service, {
       async scan() {
         const library = await ctx.remote.$mount({ namespace: 'mono.library-host-service', methods: ['list'] });
