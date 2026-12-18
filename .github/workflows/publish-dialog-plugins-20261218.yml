@@ -1,88 +1,56 @@
-name: Publish Mono plugin previews (2026-12-18)
+name: Promote four Mono plugins to stable
 on:
   push:
     branches: [publish-dialog-plugins-20261218]
 permissions:
   contents: write
 jobs:
-  publish:
+  promote:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: heisen16129/mono-plugin-store
       RELEASE_SHA: ${{ github.sha }}
     steps:
-      - name: Verify inputs and publish individual prereleases
+      - name: Verify published packages, remove prerelease flags and update stable marketplace
         shell: bash
         run: |
           set -Eeuo pipefail
           phase=fetch
-          trap 'echo "::error title=Publish step failed::Phase: $phase (line $LINENO)"' ERR
+          trap 'echo "::error title=Stable release failed::Phase: $phase (line $LINENO)"' ERR
           git init -q .
-          git fetch -q --depth=12 "https://github.com/$GH_REPO.git" "$RELEASE_SHA"
+          git fetch -q --depth=4 "https://github.com/$GH_REPO.git" "$RELEASE_SHA"
           git checkout -q --detach FETCH_HEAD
-          source="5798ef09d0bb9f55b759e507b7d2c41dd1decbe4"
-          base="$(git rev-parse "$source^")"
-          expected_master="$(git ls-remote "https://github.com/$GH_REPO.git" refs/heads/master | cut -f1)"
-          phase=master-check
-          [[ "$expected_master" == "$base" ]]
-          phase=package-checksums
           (cd _release_payload && sha256sum -c SHA256SUMS)
-          while IFS=$'\t' read -r id version title file; do
+          git fetch -q --depth=4 "https://github.com/$GH_REPO.git" refs/heads/master
+          git worktree add -q --detach "$RUNNER_TEMP/stable" FETCH_HEAD
+          phase=prepare-stable-catalog
+          python _release_payload/stable-catalog.py "$RUNNER_TEMP/stable"
+          while IFS=$'\t' read -r id version file; do
             tag="$id-v$version"
-            phase="release $tag"
-            expected="sha256:$(sha256sum "_release_payload/$file" | cut -d' ' -f1)"
-            case "$id" in
-              org.mono.music-dedup) feature='Removes the sidebar shortcut and keeps Open page in the plugin card menu.' ;;
-              org.mono.stem-separation) feature='The plugin registers Open page at runtime; the sidebar icon uses the Mono line style. Audio separation assets are unchanged from 2.0.14.' ;;
-              org.mono.folia-bravais) feature='The plugin registers Use as homepage and calls the independent interface switch service.' ;;
-              org.mono.miot) feature='The plugin registers its playback bar button and invokes the independent page dialog service. Fixes a Node Crypto startup error.' ;;
-              *) exit 1 ;;
-            esac
-            notes="$feature"$'\n\n'"Preview: requires a Mono build that includes the new host services. The existing stable marketplace versions are unchanged."
-            record="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -cs --arg tag "$tag" '[.[][] | select(.tag_name==$tag)] | first // {}')"
-            if ! jq -e '.id' <<<"$record" >/dev/null; then
-              phase="create release $tag"
-              record="$(gh api --method POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish="$source" -f name="$title" -f body="$notes" -F draft=true -F prerelease=true -f make_latest=false)"
+            phase="verify $tag"
+            digest="sha256:$(sha256sum "_release_payload/$file" | cut -d' ' -f1)"
+            record="$(gh api "repos/$GH_REPO/releases/tags/$tag")"
+            jq -e --arg file "$file" --arg digest "$digest" '.draft==false and any(.assets[]; .name==$file and .digest==$digest)' <<<"$record" >/dev/null
+            number="$(jq -er '.id' <<<"$record")"
+            phase="promote $tag"
+            if jq -e '.prerelease==true' <<<"$record" >/dev/null; then
+              notes="$(jq -r '.body | split("\n\nPreview:")[0]' <<<"$record")"
+              notes="$notes"$'\n\n'"Requires a Mono build that includes the new host services."
+              latest=false
+              [[ "$id" != org.mono.miot ]] || latest=true
+              gh api --method PATCH "repos/$GH_REPO/releases/$number" -F prerelease=false -f make_latest="$latest" -f body="$notes" --jq '.html_url'
             fi
-            phase="lookup release id $tag"
-            release_id="$(jq -er '.id' <<<"$record")"
-            phase="upload $tag"
-            if ! jq -e --arg file "$file" '.assets | any(.name==$file)' <<<"$record" >/dev/null; then
-              jq -e '.draft==true' <<<"$record" >/dev/null
-              gh api --method POST "https://uploads.github.com/repos/$GH_REPO/releases/$release_id/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "_release_payload/$file" --jq '.name'
-            fi
-            phase="verify digest $tag"
-            for attempt in 1 2 3 4 5; do
-              record="$(gh api "repos/$GH_REPO/releases/$release_id")"
-              actual="$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest // empty' <<<"$record")"
-              [[ -n "$actual" ]] && break
-              sleep 3
-            done
-            [[ "$actual" == "$expected" ]]
-            phase="publish $tag"
-            if jq -e '.draft==true' <<<"$record" >/dev/null; then
-              gh api --method PATCH "repos/$GH_REPO/releases/$release_id" -F draft=false -F prerelease=true -f make_latest=false --jq '.html_url'
-            fi
-            record="$(gh api "repos/$GH_REPO/releases/$release_id")"
-            jq -e --arg file "$file" --arg digest "$expected" '.draft==false and .prerelease==true and any(.assets[]; .name==$file and .digest==$digest)' <<<"$record" >/dev/null
-            phase="download verification $tag"
-            url="https://github.com/$GH_REPO/releases/download/$tag/$file"
-            curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$url" -o "$RUNNER_TEMP/$file"
-            cmp "_release_payload/$file" "$RUNNER_TEMP/$file"
-            curl --fail --silent --show-error --location --retry 4 --retry-all-errors "https://raw.githubusercontent.com/$GH_REPO/$source/plugins/${id#org.mono.}/README.md" -o "$RUNNER_TEMP/$id-readme.md"
-          done < <(jq -r '.[] | [.id,.version,.title,.file] | @tsv' _release_payload/release-plan.json)
-          echo "MONO_PLUGIN_SOURCE=$source" >> "$GITHUB_ENV"
-      - name: Update experimental marketplace without changing stable listings
-        shell: bash
-        run: |
-          set -euo pipefail
-          git worktree add --detach "$RUNNER_TEMP/store" "$MONO_PLUGIN_SOURCE"
-          python _release_payload/update-catalog.py "$RUNNER_TEMP/store" "$RUNNER_TEMP" "$MONO_PLUGIN_SOURCE"
-          cd "$RUNNER_TEMP/store"
+            record="$(gh api "repos/$GH_REPO/releases/$number")"
+            jq -e --arg file "$file" --arg digest "$digest" '.draft==false and .prerelease==false and any(.assets[]; .name==$file and .digest==$digest)' <<<"$record" >/dev/null
+          done < <(jq -r '.[] | [.id,.version,.file] | @tsv' _release_payload/release-plan.json)
+          phase=push-stable-catalog
+          cd "$RUNNER_TEMP/stable"
           git diff --check
           git add catalog.json
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'List four verified plugin previews in the marketplace'
-          gh auth setup-git
-          git push "https://github.com/$GH_REPO.git" HEAD:refs/heads/master
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Promote four verified Mono plugins to stable'
+            gh auth setup-git
+            git push "https://github.com/$GH_REPO.git" HEAD:refs/heads/master
+          fi
