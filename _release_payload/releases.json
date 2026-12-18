@@ -1,0 +1,20 @@
+[
+  {
+    "id": "org.mono.folia-bravais",
+    "version": "1.1.17",
+    "file": "org.mono.folia-bravais-1.1.17.mono-plugin",
+    "sha256": "0f6a58201a47a159cbb7a70a2185e13021e5695eadecddcf72f708e9435bff3d",
+    "size": 535673,
+    "title": "Folia Bravais 封面墙 1.1.17",
+    "notes": "修复信息条在实色墙上不透明的问题；移除底栏普通播放队列入口，保留 Lattice；底栏播放模式统一为列表循环、单曲循环、随机播放。"
+  },
+  {
+    "id": "org.mono.whale",
+    "version": "1.0.1",
+    "file": "org.mono.whale-1.0.1.mono-plugin",
+    "sha256": "f67165f85a6ce8236c81468160b4acf431a651a028184ad5256ca05b9f563150",
+    "size": 6562481,
+    "title": "未至之境 1.0.1（非商用）",
+    "notes": "开场不再先叠一层静态封面，保留原有的开场和退场动画。素材仍仅限非商用；原作者署名与许可见包内 ASSET-CREDITS.txt 及许可文件。"
+  }
+]

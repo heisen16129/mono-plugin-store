@@ -1,0 +1,77 @@
+name: Publish Folia Bravais 1.1.17 and Whale 1.0.1
+on:
+  push:
+    branches: [release-folia-whale-20261218]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      RELEASE_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: heisen16129/mono-plugin-store
+    steps:
+      - name: Fetch packages from the release branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git fetch --depth=8 https://github.com/heisen16129/mono-plugin-store.git "$RELEASE_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Verify package checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd _release_payload
+          sha256sum -c SHA256SUMS
+      - name: Publish GitHub releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          phase='read release entries'
+          trap 'echo "::error::GitHub release failed during $phase"' ERR
+          while read -r row; do
+            id=$(jq -r .id <<<"$row")
+            version=$(jq -r .version <<<"$row")
+            tag="$id-v$version"
+            file=$(jq -r .file <<<"$row")
+            title=$(jq -r .title <<<"$row")
+            notes=$(jq -r .notes <<<"$row")
+            preview=false
+            size=$(jq -r .size <<<"$row")
+            expected="sha256:$(jq -r .sha256 <<<"$row")"
+            phase="find draft or release: $tag"
+            release="$(gh api --paginate "repos/$GH_REPO/releases?per_page=50" | jq -c --arg tag "$tag" '.[] | select(.tag_name==$tag)')"
+            if [[ -z "$release" ]]; then
+              phase="create draft: $tag"
+              release="$(gh api --method POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish=8314d56246290a45b0691f87a3c20b3843e3b19a -f name="$title" -f body="$notes" -F draft=true -F prerelease="$preview" -f make_latest=false)"
+            fi
+            phase="upload asset: $tag"
+            number="$(jq -er .id <<< "$release")"
+            if [[ "$(jq -r .draft <<< "$release")" == true ]] && ! jq -e --arg file "$file" '.assets | any(.name==$file)' <<< "$release" >/dev/null; then
+              gh api --method POST "https://uploads.github.com/repos/$GH_REPO/releases/$number/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "_release_payload/$file" --jq '.name'
+            fi
+            phase="verify uploaded asset: $tag"
+            actual=""
+            for attempt in 1 2 3 4; do
+              release="$(gh api "repos/$GH_REPO/releases/$number")"
+              actual="$(jq -r --arg file "$file" '.assets[] | select(.name==$file) | .digest // empty' <<< "$release")"
+              [[ -n "$actual" ]] && break
+              sleep 4
+            done
+            test "$actual" = "$expected"
+            phase="publish draft: $tag"
+            if [[ "$(jq -r .draft <<< "$release")" == true ]]; then
+              gh api --method PATCH "repos/$GH_REPO/releases/$number" -F draft=false -F prerelease="$preview" -f make_latest=false --jq '.html_url'
+            fi
+            phase="verify published release: $tag"
+            gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg file "$file" --arg digest "$expected" --argjson preview "$preview" --argjson size "$size" '.draft == false and .prerelease == $preview and any(.assets[]; .name == $file and .digest == $digest and .size == $size)'
+          done < <(jq -c '.[]' _release_payload/releases.json)
+      - name: Publish marketplace entries
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git push "https://github.com/$GH_REPO.git" f7c55d8e124e737143c63384c661c21aba408f3e:refs/heads/master
