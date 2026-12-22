@@ -4,52 +4,52 @@
     {
       "id": "org.mono.amll-background",
       "name": "AMLL 背景",
-      "version": "1.0.8",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "playback.read",
-        "files.read"
+        "files.read",
+        "runtime.ui.execute",
+        "config.read"
       ],
       "author": "AMLL 贡献者（渲染核心） · 适配：Mono",
       "description": "根据歌曲封面生成流动渐变，作为歌词页的动态背景。",
       "iconWebp": "UklGRkQKAABXRUJQVlA4TDgKAAAvP8APAAkFbRs5uv2V8vwBLwwR/Z8AKD8BVdVFKswISZcIbTOICI79YwsiQRCi0ej/rY5g0DaSI1/vd88f5UNQ0zaS5Hv4IzsQByHllv2fAFtxuXjAXB9812Ggg4wI8AMfBCAAoBgAICAEYC5OYSgIWAiy/rVxT4KImAB9JVhISFIjSYIkmVdTOv7EZq7iMb0cJLSRJEiSo39nCT5/JLPXyaBtG0HOID5/KveNCXDQNpIkFX/OHd9/FOZfQFDk/2gxAf/+f/e1n/3cH392baHqX32uz51PPXeeejqP863HeerrPJ1vPZ5vPfX1fDtPfZ3u4bHDw8OZpz2c1/N6fs675/W8zuv5ed6d1/N6fs675/W87v2/fPXRl0+++uhru5qt0RrGKkIQAZktawOLWdaujWU2lowBGbK1ERmQRTAgACQBwoCAa6AZbmATSYFKwzJWWAPGDDRbWxhQYwNhggEZgEAwSICERiUI7VLGAtvNJIeoNFANtBishK1otgDLEgCyEQACQDYCAAMAxADAaOJiwbitziFbcli2SmZJyaxSNpCtBhoAAQABCIL3+EEggBhLykZaYmPVpqmlUSWgSqytBEsWEADz82r+eF9hBQgFhBzntLm3bKvBSEWdClFJZEEJwnsHYGAYYMqPNn6MAEAnQEhEmWw32EYyTlVRVahTJVYCkTC2DhhjAMAAMAaA1QALBAxAh0wFRW2qbTBwsREYYVs113a53O3qcs12VIhAlRCFIgQpUAJoBWGYCRvmX1GbBOHY1mJmRoaZEQMxwtiM2d3uRCgQgSiIhIigAiSSBDazzRhj6B+hEFrOwm3GgMFMmQFGZm2MaTOuHTsoIpAaRFAAgQiUFGelgSEYGOdjQFDshpwZzGIDbWPKyIbBzMaYbStJYSIoApEQQQkRASQyA2ODgT5ildGoDVDbymYAGEazIEYADBzSNNFE0yAaBCIQgRQ4ijU2s63N2KwPlU0F42RjljZMbRiIbaBtET8iqzDRWNEEWhFNQ9EgKJoWNtvGwGagBwKj2AFrLYxswMCIYWKBAChRTTQmNWiiZSKaFCaiFWcAtrDZtrXZ7HxiK4mtsqnimilmshUzTNmAqSIkgmjONIfUNNGkpkGT0CBapgXMNttmw2xGjwDGqRnZpsOyQUbbxABoFilKVqAFIkMWWeR1kRJRIpFZMgKDmPOYArIhB2xkMtAsNgXbAMupkk4hUgAhQEQtIqIcgmKVSPhtFmrGeZKNtFuiNYSBhi2mbAMATDo5wVgNACkiKAIZokQiqjgBYARTsBE9UFlrR7hzylxiFoRtgobYQKeOqokwaAwZFEwijiKLSJQoLWAEjcwIcL6sUVlDq3YnR9eSmSEsthgAnZSBiQigCIAKIYOAHWGVSFgAA8GmoKeCTcW2K4sxAQ2WbCObmECnaLo1xpimZZpAERgp4hCJFCdlYAFiIDDO04gym07uLWR2dM2KGRKDUTNX09W8mqYxCIOQQiYQEZGAATVDI9gq5wvDDsXKZEtmLdkUMwMx9Mf7dzVdTVfTRAAIQhEDEkCqMyXGZWE2BWwkTM+5dpmtZktMUaNTceo0ghj8eMEAy1jGiIgwJgwCUgQGSKWktMIZNQID52mXtWltsCWNVOJUOYVs3Hr542BAAJBhjIkUxjRAAxQl0kooKalr1ilsCp3v7drV2mzBKkOKqhyd4K/++BlgyaAAJIgIg1IKKIwUE00UlSBpU7G71MGM8+9mW2YLLQZaipIUflyWZJhgTIABaCKiMcY0DdAAkCagksiRWYW5hcP5tcgiA4wQME2XiaVZCIAxxRgA0cSrMU1jrEBLJICEJTVLMura896yiAwBYMI0rraltWoNxBKmFBggwoSJSBGICAQmSCqSxiyZ5cio87Y4sAgBsKExTbNVBlqytBqXCQCmiSbCGNM0jbFMk6KMMajgLHXtyNyk5vm1yIIFAMKYpjFlK2SBG4vGhDFANBHRRLhM88sGJMYgyNbhhs7c0HnJIgsgMAiDaDDKBhl2il9jIgAIRLAsy+JIaRmQiAUNtEfa43ktIgvEQIwpJmJTthUzOVyNaUyBgTH4FUBkUCTIwIK0YAXtkfT8tpIhMoAATJisbKqNoJEmwl1TTAkAEIgokVKlGAwzaAg6bA5DOi9ZZJAGAGECYWQTgoGmLcIVxjQGMBhjjGVEpMAyMMYyNHDD3PC8FpEh+DWBMNIsiIG2aJpwRZjGGCAAQCiQaDbYGMCgIuiG9bx2YBFAYGAQJoY0sgm2apqIxoQtwhiDV6oQabaMGWbCCtecZjrOjyyQIQZAMWFMQNsgVtE00USEyxVANC8IQZqxhY0xlrmh7UnreS0iQ4zAAGFqBhsKGc3SNNHlrokwjTEsYABQAGnMxjLDDA0r6Brx/DZkAQSAgQnTjGLELDAFw1laYkSEMYHXAIIiUkmpoFlaa8m2nJcMkQEAYWAaE1iMNGKGJq0FQJiAKYyBAQJEQlAgRZnaFgNpPa9FsABiABOmMbIJMbJNkLCYsiAzTWxtTWOMYQCAEJSQ0rYyTMWm7LxEhkAAA5gGzaZgm5gkGDAdA7UIw8ZkYPAaQJQUSGJUtpFmPL/RmoJsgGJgWMsWGAmCjRTjGLZYNTGmMcbAOwGACqRmaYa01tLzWiADAgCNgWkwYjFAMUNsqHaYsTVs04Qxm40ZBgMQQQFSNqG2pRnnJVgErwaNiRGjESMbaMXCjm3/238ul8tmTNNgmDG8UwBGjMAo9rxkgQAjfkyYGIEhtgJrOMbdf7M2LmxcbQYbYwy8y480SzPKpjw/QwRDAINiEGYE1sIog2Xt2j27xc4KA+2xQvNMNOgNiIBZGiGbWOed0AIx+M3IFoJNAsays2s3a2hoNuI2J4XIMGMnegEgzWIg5tTzkiEQ/BqEQQMZ457N1i5iUjZiBUPD3GYMI8I+29ibWRqJzal0fmLBmwFimOW22bKGxQQEW7Vx5thTWKAFMAYRjTFepFnMOHWE//clIEFeZhhsRmLEQDYRl9KaDYLmQ0MgAOP9zbZqUI4DPntVAAkABtiwLWQLMSMgZANG0irNDVQnwQaA8feqETwOwNdLSPhzhsGMYwMUMpjR4VqJrSjCOlYQIBrAbMZmsxnQiHk6APjuUZDEy7ANzKQhzWCgNAssMGlRIwwWQRBsYAAYgJinw+9HFVr4cybDhlGMbELMAE7u0LFKUTTfZgBEgCCMMcb6D96/UCHEywzYrIUZQNLMKAYQQ6gUCigEgAjz7FgD4+9PF0gAYgBgg42NBCBmBASbw40ZUQk23xCFAAiYmefx4xcECuF3wzCYYMBiKNikEQwiikpzA0A7BjADwPj1o4KGAMRgxBYzCwAQg5EYZOtwLfYURViBiIKIeR6/fwlBwvvMLLbFYiEuxyZpMKPAApSiRlwwgCAE//ENAqAAMMAGZl0iG4hJDKM0A3GKuQiFyKgIgo9/PwpQ4H2wwRZ0CQDBJoYYiCihCIYroNA8/gY=",
       "category": "lyrics-backgrounds",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.amll-background-v1.0.8/org.mono.amll-background-1.0.8.mono-plugin",
-      "sha256": "ca9cb646ba8dc375ad1a3655422121bd25fd3a95c89251aaa688b21e08228564",
-      "size": 406756
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.amll-background-v1.0.0/org.mono.amll-background-1.0.0.mono-plugin",
+      "sha256": "89cb2980ce43c66406eaac73e9d2d58dd2eda9e035c9684b5f86f631a6dbbdb5",
+      "size": 998300
     },
     {
       "id": "org.mono.apple-music-lyrics",
       "name": "Apple Music 歌词",
-      "version": "3.0.30",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
-        "playback.read",
-        "lyrics.read",
-        "files.read",
+        "runtime.ui.execute",
         "config.read",
-        "services.call",
-        "services.subscribe",
-        "playback.control"
+        "config.write",
+        "playback.control",
+        "playback.read"
       ],
       "author": "Mono",
       "description": "以 Apple Music 风格显示滚动歌词与逐字高亮。",
       "iconWebp": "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",
       "category": "lyrics-backgrounds",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.apple-music-lyrics-v3.0.30/org.mono.apple-music-lyrics-3.0.30.mono-plugin",
-      "sha256": "43f9dc65b6d7583d1a9ca9361e0a323ea5619fad48bc6f4a99b9636e25cda7f9",
-      "size": 499056,
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.apple-music-lyrics-v1.0.0/org.mono.apple-music-lyrics-1.0.0.mono-plugin",
+      "sha256": "df792df79d61ebd3a211d2428a5de6acd9b5b29296b793a03d567f8224741545",
+      "size": 1094710,
       "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/b6d25d33ab54d53fd7c4d6f7d77e90dd10468620/plugins/apple-music-lyrics/README.md"
     },
     {
       "id": "org.mono.aq-lyrics",
       "name": "落月阿Q歌词",
-      "version": "2.3.4",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.host-js.execute"
@@ -59,15 +59,37 @@
       "iconWebp": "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",
       "category": "lyrics-backgrounds",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.aq-lyrics-v2.3.4/org.mono.aq-lyrics-2.3.4.mono-plugin",
-      "sha256": "f1a5d6061609050631205a3a3cedfdfe6e96c88d37f65f58bd60f94585992b6d",
-      "size": 12039
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.aq-lyrics-v1.0.0/org.mono.aq-lyrics-1.0.0.mono-plugin",
+      "sha256": "abfc0713c2d1f5c929cba876af6ae91fc21dd4640742c7068a0b91cab67600fe",
+      "size": 12372
+    },
+    {
+      "id": "org.mono.cover-wall",
+      "name": "全部歌曲封面墙",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
+      "apiVersion": 2,
+      "permissions": [
+        "ui.library-page.replace",
+        "library.read",
+        "playback.read",
+        "playback.control",
+        "playback.queue.write",
+        "runtime.ui.execute"
+      ],
+      "author": "Mono",
+      "description": "启用后用封面墙替换「全部歌曲」右侧页面。",
+      "category": "appearance-tools",
+      "channel": "stable",
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.cover-wall-v1.0.0/org.mono.cover-wall-1.0.0.mono-plugin",
+      "sha256": "e98f146f59a6fd260b081f69dedc79b02ed7eb143a3364772c603b6702296878",
+      "size": 22224
     },
     {
       "id": "org.mono.fanlyrics",
       "name": "扇形歌词",
-      "version": "2.0.21",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "playback.read",
@@ -75,22 +97,24 @@
         "files.read",
         "config.read",
         "services.call",
-        "playback.control"
+        "playback.control",
+        "runtime.ui.execute",
+        "config.write"
       ],
       "author": "Mono",
       "description": "以扇形排列并滚动显示歌词。",
       "iconWebp": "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",
       "category": "lyrics-backgrounds",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.fanlyrics-v2.0.21/org.mono.fanlyrics-2.0.21.mono-plugin",
-      "sha256": "b9907286b907e670c668a04fd7245554ee6b29d353f6d047a55b7d245d6feb55",
-      "size": 94532
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.fanlyrics-v1.0.0/org.mono.fanlyrics-1.0.0.mono-plugin",
+      "sha256": "b1873bb1e9d8ad961aace2ffdc4239d284ed986e13a59993b2e03d5f7612a42e",
+      "size": 189476
     },
     {
       "id": "org.mono.folia-bravais",
       "name": "Folia Bravais 封面墙",
-      "version": "1.1.19",
-      "minHostVersion": "0.1.9",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "config.read",
@@ -99,12 +123,14 @@
         "sources.read",
         "sources.search",
         "history.write",
-        "notifications.show",
         "services.subscribe",
         "library.read",
         "lyrics.local.read",
         "library.directories.read",
         "library.directories.remove",
+        "library.scan.read",
+        "library.scan.write",
+        "files.select",
         "files.read",
         "playback.read",
         "playback.control",
@@ -113,52 +139,49 @@
         "favorites.write",
         "playlists.read",
         "playlists.write",
-        "runtime.node.execute"
+        "runtime.ui.execute"
       ],
       "author": "chthollyphile 和 Folia 贡献者（原作） · 适配：Mono",
       "description": "用 Folia 的 Bravais 排布浏览 Mono 本地曲库、专辑、歌单与我喜欢。",
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.folia-bravais-v1.1.19/org.mono.folia-bravais-1.1.19.mono-plugin",
-      "sha256": "bac411369e11f33430a4150840b5e95bd644f907a65f8aabb25b7155292cd0ec",
-      "size": 541120,
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.folia-bravais-v1.0.0/org.mono.folia-bravais-1.0.0.mono-plugin",
+      "sha256": "0dcd48611ff714e9452c4c77843e2dca07791474fbbafd020ebeea128bf195b9",
+      "size": 857992,
       "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/f2809139343ce44516c2bd729c6814a8c13be777/plugins/folia-bravais/README.md"
     },
     {
       "id": "org.mono.folia-lyrics",
       "name": "Folia 歌词样式",
-      "version": "2.0.28",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
-        "playback.read",
-        "lyrics.read",
-        "files.read",
+        "runtime.ui.execute",
+        "playback.analysis.read",
         "services.call",
-        "services.subscribe",
-        "playback.control",
         "config.read",
         "config.write",
         "storage.files.read",
         "storage.files.write",
         "storage.files.delete"
       ],
-      "author": "chthollyphile 和 Folia 贡献者（原作） · 移植：Mono",
+      "author": "chthollyphile 和 Folia 贡献者（原作） · 适配：Mono",
       "description": "提供 Folia 的多种歌词样式、背景与字幕效果。",
       "iconWebp": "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",
       "category": "lyrics-backgrounds",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.folia-lyrics-v2.0.28/org.mono.folia-lyrics-2.0.28.mono-plugin",
-      "sha256": "cf32d88d77ec47e3d253b20730a58cbc1b92c2069a304d54939809629366872d",
-      "size": 13182354,
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.folia-lyrics-v1.0.0/org.mono.folia-lyrics-1.0.0.mono-plugin",
+      "sha256": "a8dd914648019bac0c0260a9a3de04e7b03702956978d044f9be29a884ff606e",
+      "size": 16713027,
       "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/b6d25d33ab54d53fd7c4d6f7d77e90dd10468620/plugins/folia-lyrics/README.md"
     },
     {
       "id": "org.mono.gdstudio",
       "name": "GD音乐台",
-      "version": "2.3.6",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.host-js.execute",
@@ -169,15 +192,15 @@
       "iconWebp": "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",
       "category": "music-sources",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.gdstudio-v2.3.6/org.mono.gdstudio-2.3.6.mono-plugin",
-      "sha256": "264c0a7d1f40228fe8588cc0f18adb56715841165b8596fc44517d3fdd0637fb",
-      "size": 20524
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.gdstudio-v1.0.0/org.mono.gdstudio-1.0.0.mono-plugin",
+      "sha256": "83641f05122ae5b186460aee050e4d5cc9dc4eae9e4c336845883d0f0e636ca7",
+      "size": 21516
     },
     {
       "id": "org.mono.huyao-kuwo",
       "name": "狐妖酷我",
-      "version": "2.3.5",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.host-js.execute",
@@ -188,15 +211,15 @@
       "iconWebp": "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",
       "category": "music-sources",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.huyao-kuwo-v2.3.5/org.mono.huyao-kuwo-2.3.5.mono-plugin",
-      "sha256": "be4fb6f88b1cd31e8464bfce70259e5216afb53d3cb790e1ae2610c95f1e09b5",
-      "size": 30041
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.huyao-kuwo-v1.0.0/org.mono.huyao-kuwo-1.0.0.mono-plugin",
+      "sha256": "d419d12bd76c16e4ed075b8c1749295afaf1892a35e188dc1eee55f98d6c2f83",
+      "size": 31405
     },
     {
       "id": "org.mono.mcp",
       "name": "MCP 服务",
-      "version": "1.0.9",
-      "minHostVersion": "0.1.9",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.node.execute",
@@ -228,23 +251,24 @@
         "tracks.metadata.read",
         "library.directories.read",
         "themes.read",
-        "services.subscribe"
+        "services.subscribe",
+        "runtime.ui.execute"
       ],
       "author": "Mono",
       "description": "让 MCP 客户端在本机访问 Mono 的曲库、播放、音源、歌词和下载功能。",
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.mcp-v1.0.9/org.mono.mcp-1.0.9.mono-plugin",
-      "sha256": "e0466cb495d3087c48500763e9189f1d0eb0e1ab720e995db5ff84dd4b4f7c4b",
-      "size": 982568,
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.mcp-v1.0.0/org.mono.mcp-1.0.0.mono-plugin",
+      "sha256": "c6d0d6069973630733e154698f25490ecffffdb59bb23cd0d4f14723d67cd7d2",
+      "size": 960772,
       "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/b6d25d33ab54d53fd7c4d6f7d77e90dd10468620/plugins/mono-mcp/README.md"
     },
     {
       "id": "org.mono.mineradio-lyric",
       "name": "MineRadio 歌词",
-      "version": "1.1.32",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "playback.read",
@@ -252,37 +276,35 @@
         "files.read",
         "config.read",
         "config.write",
+        "storage.read",
+        "storage.write",
         "services.subscribe",
-        "services.call"
+        "services.call",
+        "runtime.ui.execute"
       ],
       "author": "XxHuberrr（原作） · 移植：Mono",
       "description": "提供 MineRadio 的 3D 歌词舞台与音频动效。",
       "iconWebp": "UklGRooFAABXRUJQVlA4TH0FAAAvP8APEDVQu7bNkCS9WWm7XLO2bdu2bdu2rU+2be+OtbZtqxCnMyOiZjr+wBsRcq1tN21n7rVPUKnSLdjpbZZunVyDK1+GbdtJbaNzMqM15/84cBtJkdyb3WPGL2A5pzTQQMJjJ622aYGLs7yqf67+yjNWMyLWMj31zEwzM9PK1LS/zP52ketr7Dh0MmmKGwuJnWLXbnPnP5/+tWhU5SAi6qgxMGNixsKMzRGo1wXv7LCMdCBBlwFdSE8NXfJApEJqVa96GKEzmAzSZKFupY29lTZqHC6kRnrhhludarHllrxy8TBm2aoL6aQJs7/SKEUvRnDu69B7iQxklOPxq1Ncc37Zbx61nNJAOmX8mM9AbXU4etGk9FvbLP/3nV8cckoDnaeGzvEWaEVE0hdU2xw/zxlVXtESRzRaKyYp/eJa9DHpO9JucyNKEZWUXpvbbD0k0sx3tRJ6EZYMqxvzPif9jp2U/lfCIKwAelGz05KVt1u0IjAMShjL71/gqkavAsMgPPO87LxV6SEwRE/nX/3rCJGhbMqzSmihkkFIfCaRFapZIzKawBgmYbEsomLUsm7mcnHyzVgYaBkxA6FjBguEYji0SKBYDUuapDSwmWyIZS6HlNJWASwxJj5+HsVW3jDW6zZQ4SsFFKd701TPyDlCFRd700STTDbWI043N1VkSBQLd7cP7I/oIh4ESh5Tww8I+aMGWwQ8gKDne2vRxLjRbOw5KHvp+9lf/jAvjceBIbAv4gddn6kr3K7vdStb1Tou9SfiYzlPiBPNwF4abW/Eu95GnAgEHC6PYay+lwx8oc4WA3cgxgEVEq/VN7CeigQbrZ4ZNo4JLkG8zmNzBSpWMvC6SxCfqnOUJgrFqnQ7IAa2oWBEaC0MG8+blvW7gY0oAiFwDeJkxyA+0UDzhWLgHD3/WYYhxk1iG83GCBQ+YbkfcTsQMrV9p2cuJ2NNYHK4Nvcj4j66IcWwWPFf7aVP6bZA/GwuFrA/4kXgfLS7ED96zSte1zfwmDpXhIqP+2ahfCTlew9xDOAai9iL4kIUxV2If0kp/3EkEBgWxcZ5rzEa8AzENBWr6/tSG71KKO5AvGllm3ge8blV6BL8aA72rcqqqVjIH4hlXIy4FMBzFVylcQB6xiM+1eKK8KKZ2Hc6R86luN/AXd7VsxxTqYkySahKs4K/ETcCKU60ZmY4htgS8RfiJYYUi7qgDLga0bMxVYaJ1sZwsPbS9b6czRN6zz8G9gZyeLauD5Vu0zWOLxRztX2p73UhX4yXjHTQHIwQOBDxoypbDJyK+E6dIwEuR/ysxZUADyPe5QthCuyHkDfQpHglIsWK/yHpMyziILuIuHyWMQ62AVMILas42G5SvohtQ4fYXoC61j0dbF+ZUBHfkM9YjwagyyMDNqAI+DCkASgDGFEBBf16A4iSG8Ux5CPaF5Ee6ZOBWMSHiJEEBjCEiRTzestgihvNNTqf8JyX65CwOIlFaCg7WtkitFRJVDxCQznGCKFhoiC0TMklLFr7u8ULkWFiFrN9sLkhMkzM1i58x+FWkWWRmP/9ansDThEYZiWPFU8dOLUWVnjEhWnt2H4V6T3/Yzv8Iq68JrHAp7GDIG27Mue0wsplbdMmmyBBQ3otftvhF0FhtSQWffPrQOic0kC6eNgc321BFVM14jJXHDm9/OMHad/5sxSbX0QcW61xnd0O6yFt1aX+9u69ePafLq8N62iXR9Ym5oqRoMv8bz5n3KIPMi4vghrE6O3KIqtpTTQt9uKwmdw/3qTP5hvne1IT8EifnLlnkHcHcm0LvttkExnIRv13RtJvl6XL75vnZftvU0MTNS3MJbVJarCjDRE7EHGMcmb7P/+7FU/utOqjQZCocyACAA==",
       "category": "lyrics-backgrounds",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.mineradio-lyric-v1.1.32/org.mono.mineradio-lyric-1.1.32.mono-plugin",
-      "sha256": "c4ab994eec4e9d53abdba2c6ac17a15f6630a2d835ca7507aa9bc4b9fd6d3205",
-      "size": 5122102,
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.mineradio-lyric-v1.0.0/org.mono.mineradio-lyric-1.0.0.mono-plugin",
+      "sha256": "e729d5ab535210d8e0415aefb27c2472b058bc7dad8bc80dcd3c1712071c06d2",
+      "size": 7072248,
       "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/1506d51f2858b71c9a7325c836e6c3c28406a657/plugins/mineradio-lyric/README.md"
     },
     {
       "id": "org.mono.miot",
       "name": "小爱音箱",
-      "version": "2.1.41",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.node.execute",
-        "runtime.page.loopback",
+        "services.public",
         "services.call",
         "services.subscribe",
         "storage.read",
         "storage.write",
-        "library.read",
-        "favorites.read",
-        "favorites.write",
-        "playlists.read",
-        "playlists.write",
         "sources.read",
         "sources.search",
         "sources.qualities",
@@ -290,23 +312,24 @@
         "source.media.read",
         "lyrics.local.read",
         "files.read",
-        "themes.read"
+        "themes.read",
+        "runtime.ui.execute"
       ],
       "author": "原作者：hanxi · 移植：Mono",
       "description": "连接小爱音箱，在 Mono 中管理设备并控制播放。",
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.miot-v2.1.41/org.mono.miot-2.1.41.mono-plugin",
-      "sha256": "2a839ac1984b57972d3bc2b61a2de288715b10c4f37d59395bc49edf57186186",
-      "size": 1852350,
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.miot-v1.0.0/org.mono.miot-1.0.0.mono-plugin",
+      "sha256": "62f86418514deb0cfc350ca687560c13bd94f322fd2f9eec81102b69e94ce69e",
+      "size": 1994993,
       "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/f2809139343ce44516c2bd729c6814a8c13be777/plugins/miot/README.md"
     },
     {
       "id": "org.mono.music-dedup",
       "name": "重复歌曲检查",
-      "version": "1.1.6",
-      "minHostVersion": "0.1.11",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.node.execute",
@@ -315,22 +338,23 @@
         "library.read",
         "library.tracks.delete",
         "tracks.metadata.read",
-        "files.directory.open"
+        "files.directory.open",
+        "runtime.ui.execute"
       ],
       "author": "Music Dedup",
       "description": "扫描已导入的本地歌曲，按音质比较重复版本并定位文件。",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.music-dedup-v1.1.6/org.mono.music-dedup-1.1.6.mono-plugin",
-      "sha256": "598c24c1f3f0f72b2b39fdeff162a2f4531d320cdd8937714ddd0ba8471bbd1e",
-      "size": 27405,
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.music-dedup-v1.0.0/org.mono.music-dedup-1.0.0.mono-plugin",
+      "sha256": "fa72a8ab734c766e27d9a0c9d100b8ecb3c6a5da023604650de3b41e4205e9c7",
+      "size": 28293,
       "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/f2809139343ce44516c2bd729c6814a8c13be777/plugins/music-dedup/README.md"
     },
     {
       "id": "org.mono.nairocy-kugou",
       "name": "OneMusic 酷狗",
-      "version": "1.0.4",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.host-js.execute",
@@ -341,15 +365,15 @@
       "iconWebp": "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",
       "category": "music-sources",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-kugou-v1.0.4/org.mono.nairocy-kugou-1.0.4.mono-plugin",
-      "sha256": "17cdc672c2e18aa89601107466449e80f366304d5ea0e4e0ca4177addb680f82",
-      "size": 530477
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-kugou-v1.0.0/org.mono.nairocy-kugou-1.0.0.mono-plugin",
+      "sha256": "b912984b11b5974af2879942c4d78b7a42de908a61506751894d030802e79f8a",
+      "size": 531054
     },
     {
       "id": "org.mono.nairocy-kuwo",
       "name": "OneMusic 酷我",
-      "version": "1.0.4",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.host-js.execute",
@@ -360,15 +384,15 @@
       "iconWebp": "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",
       "category": "music-sources",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-kuwo-v1.0.4/org.mono.nairocy-kuwo-1.0.4.mono-plugin",
-      "sha256": "7252216821df5fc875172aa992b19e3615ccebc5438108850e15825fcb48cfb2",
-      "size": 452338
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-kuwo-v1.0.0/org.mono.nairocy-kuwo-1.0.0.mono-plugin",
+      "sha256": "745ac8c78f58b4cc074462fdc4e23d51430c8c75c4ad7e06ec3286307decb94f",
+      "size": 452914
     },
     {
       "id": "org.mono.nairocy-qishui",
       "name": "OneMusic 汽水",
-      "version": "1.0.4",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.host-js.execute",
@@ -379,15 +403,15 @@
       "iconWebp": "UklGRu4EAABXRUJQVlA4IOIEAAAQHQCdASpgAGAAPiEQhkIhoQtUikgMAQJYgDVeZb+k6nXy38N/2M+Dap/1f7yZPPzT/kfyU/xnaP8TL/Gf0fsAeaz9K/8b/RvfV8Wb3AP6F/OOsz9AD9kPSf/XT4Qf2c/ab2Kswg7ZP6N+QHQdesGTmehfkh5me6q/mX5CflvmOv639sHkAcTzxqcUX+Z9kH+i/1Hl6+cP9d9oH2C/yH+k/5fgd/2AOj2K4MzQlXKfZy3bMp649JgntlP/ETMHuBUDAHGfBp4Wg2JVxBU8+omlA70wO9HGAM3NxRmpcxBO+hiy8uQbSYoJFIJ59503FSoAAP7/YBpAWcAmP4Zemumf97uvKq8DGX+X7CZyWukOwuRFS2AOZdupUMzmwyoxiq7lFwRxj5M4BPMoHSjtoiN7N2c71KYfvfTEC4VtPqF0PuwD9cdei340nf46DJA/+N+q0RvG9+IR1H9TNnEGXQGUMvHDNXkrUpl6GaIuVYX9fd286CGQVB4wGPpAJHj+/Yn8YvmHECsGChT/aj+to5R3cPlY32KeI7Q2LtSTLpzFH62NzJrkSOVwy1IYJemcJSSICV/317pmrXEepx2+OGM7gghFUPZp/d4+/WearvPT9HTk+mQFfy//0qcFjF/GgHkQEeSCNd26X+LqTVlDiOSTsMKTucFX6IeoOFerORJwbjFiYWZj+R0ltyZLjZrcFDal/C26/tQL/v8Zs+3dcAGSK5615MsMX7dabn8vkmb/h++BlHCf+L6sdlTDFqNJVkpyf4g9HoiPHoxggWnDO7zzL+ol1Tb5c9zjCHPRXKPuNLbPplNF49iqJBg0BF1qM3J2rCgGWqK5EZ3v/FGKQd/cuczpZJVB02BCVonMu75AuGZmqxF3j4sFrj9KwP9PqX845HTMlbt6KNoBnv1QBh2JeBjf2rgBT2a828p4vP5SqFOP98Owx/59WV/T4QJQUGCmtMY4v/+9tf6s7vZEJeDh+wb202CBWtsQR7PljAnn/5QBC693rCoYhD40clvIOCKwXZ4ZUhPnch9r/VaV6doFW3v2HHB9uudqiBHZjymMmSlH8VPoXy9MPY6yGmP/L9e4plB/6V9ZlAPUI4SPmv2X3Z4KRt2sgLiZDObyst8X/NMJuuPz/3k+zeiTxcLsk1j7711DqjTdfDWMs9+qtmrdtQmd2dT/i44EMJPlsg2Cp6fLhoj/Kp/w4HoXi7jEjqHPmEo8CGf8Drsh18V/Oaqqbh6fQhZsBzePzVhqVrrCukQKvza7eTboLutZi0mRVuJmfeqdeKJx1EMwr9HKY+yWYfh5gKVyoRV5JjoQdITZlhZleULngzqSyMm5Zscov4eCqbOgQig+qcMS2/6pvh313jqO6PSJQed+32Op9+fEw3zpPlubV2h0LP93VtTfSm1DfNtX8xmvzFwXf//xc2lMabV97TrIoRSm+lhuwK+9pVDpZWROQktTeIOBt8Ftyc8nGE/seXFfEQ35HkftosjtnVaem8fgPvuJqT+sFUOr9UyUDUgqz6Lg7r+yId/nIYYBuMh3Gm7pIWkTYVdPRSbYVx8Nvjb2/q6wEnmJqrR9jwvrgDlAYT5+DWNWR9gASEyCip6SzwocBFPcodBPXUwtziUyLeaqXVgmz6KGfZftwyfbCc+WA8PTCf0VTcFSAAAAAA==",
       "category": "music-sources",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-qishui-v1.0.4/org.mono.nairocy-qishui-1.0.4.mono-plugin",
-      "sha256": "ac35b1804b7f105c39a36ba895e89e80121d32cbc76ca51c05b6df621e5e4e13",
-      "size": 522296
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-qishui-v1.0.0/org.mono.nairocy-qishui-1.0.0.mono-plugin",
+      "sha256": "7eee92c459fc9649d6df128e83db68ab20340e48df5467e9898499b96f855cd5",
+      "size": 522874
     },
     {
       "id": "org.mono.nairocy-qq",
       "name": "OneMusic QQ音乐",
-      "version": "1.0.4",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.host-js.execute",
@@ -398,15 +422,15 @@
       "iconWebp": "UklGRjQHAABXRUJQVlA4ICgHAACwJQCdASpgAGAAPiEOhkGhhVarnwYAgS2AGZI4H+A60bC/M/xA/ar/h/LlVv5z9uv2x/wmYOeIfm/9i/NP+s9ov7jPcA/Sj+ffy39z/7L3LPMB/Jv6N/pf7p7In+M9hv4Ae4B/L/6N1knoG/rV6WP/Z/5fwUfsP/1f8P8Bv8q/qn+8/P/uAP/+4u5rHC/Svs/q1InKeNWglnWWOCKSnL/pHR3KPkpUTKVDqNoAgqZenEl0vhrZWHotpv+zBDyoJjbMPrQZnP/tcTLPVJUyRuWvQ7Q7lxFQ9p2VfhwPBgi+WakzPTlpx7nmJM/gT09xmab1PIEV2glv8ECUUh496MIl9pe25kjrMHbImlqCPahNGlVTDF/ervTW6vEvF9LupnNIhMsb3q26vCtr97dAnFA+wuMI42DAAP7//zLwXIisgLh/oNl0hBvcESThJzfJQD7gMlPNl+t7OPNco5JBeA5psr6cWZ9jKkHmTSFxnrx8rmrtBXIvQFWjksyQ+Djx2FLg4GSBK+BuUkAbGXNEEZxxY+o/qex2rsct9Znlnh1aRQ7ZVdpmP47C/SYqqfbrOIJNgDsCzUbDq+hT7qdbv63zW3P6+1k118SWjbkz8QVFiyX/53Y93pT7fbJk6iQk7dNtTx0jQGXYu4xlCSuQrz+jPvL7JpwIGJxKANYp+EbTxtBCXf0TbYYsxyZ7Dp41qww/ZoTWxmg0782a99+hpQVtuB/O5fi+fPmXylsbHlNSDSuBDjxqO8ZYKhgHyFyiPh0l1yXWgaL2TV2Uy9wOGyZeCjLXsK/tlbYdU1hhN2bVq6TohDJpvdQ1Bi8Jyl4tydkxVRHoqUe+2pfggBAQJCrw0CAXquKyueY08OPCAuogqaCwP7MS40EUY2PV7g2BzfI7qz9AbWYUabABr8dESYlNNbVd3fOBaazKzUtnsbK7PLZWKIvVpCgwKD5N0ltiaYOoqXVQzLIlGX/idP29gcWHCr9uZbMDb1ltiHsLfyUx+Pcg2OIjDglEaLtWQXE918qecvISxtqRlhQNW4crgMvOoguca4DYUHvBRzAXvY+G2gF/BZSWdq3oMliFb9K8dgEPUHpYVwFUtWGBwSD43PnPHp9NxSIuNWj1Db+ZFfrq2tG+4wJgZ0SuqecrBXahzLkPa0MQc9JAbiqOtM69iZtjUe60UEFr+i30zpDqa6p2dtvOhYuuKSqmnhVb7ZDP9EKNnadQpZ/l8Hzzl+VCbzpdnTCoNjBhXRXhMMLMOr2bshXG1tdEDEm/easSTYbVvk2yxzqPhgQYPt5Yxa1rsZgJbdj4TmKsqa6oFIg7Sp+pKOHretCVDpuW3MFeVPtZa7BcItaB4/JvxL6kEdjsoI1BfilNLwGXLBG8kgItw1+nZ/UeuwvGgFdgnkcTNoBUkWAL5A34z04h87giBh5jDgZLGphwd2WKgTO6JHiwVQ/4mAoxGPIDyZzs67JC3aRFPi1HB2JV3PIBnpyFgzo8rECvznYyHfqpIyEoKVBtqNswx+7srH/ywJyGYZf/ae4Fm/klXY3/yamjO0bNA9N3Ge67dmi38rrV2cG3/Wq2d6rrBKXqRYBOfzkDCCJGlmheqvJiPacBODj9LtJTWiFQhnAtJg09xHZXxdBVhDi5sOWsKMzwJGsKof2orey3PfhVXqYIBIpmUG+77FyhEaoyvZ2MnHNka4D//4itkxLnkKpUtIeNlDLPo5TamZ0OSFrH3Wz//4vSgaLp7Y6JoWph2dGyilU+5mmJNHpMsJcAm1n/HVcZfmPxfo4UTi6VPwICufX8eNcQyrKuU3a3YuNJtCzS7e8GAih50Fh9CqHRtd65Z371ayvtmnF4htwvPECAojua0kL9xct8YnhZ8ktHQwYtjtarVCN8eAaGz03r4L4xOviSsoPOapNpIWpI+K8MvbnVMNvbvu+bSmKaVeM4JLGEcuP0s5huPQ5KYz2rpdk2q9HoqBOQSfr2bWbE/YJUH0W8+wbCgkIMsHDJaYZcGMCyt9jnuptzGNioqVss6wYtS75GjI4eTK5VYRyYVOSH6Y6l4xDVGKAXoFlKfL0oIW0rRDTqw21F/HJIaZyq7Sybjl8gk7SMX/PP5WNfz0H4phUyRH6Vy/9FNTrrDFNyF+uVJbXN6tyEwpFcIVeX8GiNP40NDZ7Zcd7s5CBwhXDjP2tWphxXBXUaRxCJtADtEqkReDljXz2pgB9HisjvpA3PIVWylb15tgVtkZVSMgBmeWsTN6ZO7zf6PhCqVqQP/3mtr4NORYYVhw6GBVcbfnwunSG4jM8SndYKto+Ov9p3cmZu9Sf4eq0OQ625YiIVkFCKaYQBtXIHBI0Rjfx473K/1ouBf4/U3QVzzCEOR+dwtt3f4QNbJfhjJrHaftS88ooCbpvjz+7pd8ROvCKesRW/Dqs4DKsOzbbi7CuhUim+3JfFkw/RyDAAAA==",
       "category": "music-sources",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-qq-v1.0.4/org.mono.nairocy-qq-1.0.4.mono-plugin",
-      "sha256": "52abe28b21783d349a7894a89eb4d22cd3772fdf6b17ee2a0015e402e3b651cf",
-      "size": 489991
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.nairocy-qq-v1.0.0/org.mono.nairocy-qq-1.0.0.mono-plugin",
+      "sha256": "b887e3c0ca78274fd2fe057823a92ef13752c299c3cd9d82955d3dbf0a0cad67",
+      "size": 490565
     },
     {
       "id": "org.mono.netease-music",
       "name": "网易云音乐",
-      "version": "1.0.4",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.host-js.execute",
@@ -417,31 +441,33 @@
       "iconWebp": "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",
       "category": "music-sources",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.netease-music-v1.0.4/org.mono.netease-music-1.0.4.mono-plugin",
-      "sha256": "df20b1cf3493dca36b9ab09ea5c534e6098f9b6b624246b0faf0ed7057b5190e",
-      "size": 15407
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.netease-music-v1.0.0/org.mono.netease-music-1.0.0.mono-plugin",
+      "sha256": "c1fd416234741700c71e138e4b4751f604d43732a69b224f1ab65b0acb8df686",
+      "size": 16009
     },
     {
       "id": "org.mono.startup-screen",
       "name": "访问动画",
-      "version": "1.4.12",
-      "minHostVersion": "0.1.2",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
-      "permissions": [],
+      "permissions": [
+        "runtime.ui.execute"
+      ],
       "author": "6shenhonghong9（原作） · 移植：Mono",
       "description": "Mono 启动时播放扫描与分幕开屏动画。",
       "iconWebp": "UklGRqYDAABXRUJQVlA4TJoDAAAvP8APAA/kto0kR+peeeed+Sqbzz+MN9/TqisNR5Fsu8o5L3zC6gsgCkAHLvGCIHY5vDNOY9t2lbPfe/9/SbJUgqJWqqEONDKnu+c/wOFDUiJQRpH1+/9JSgQBBZQUIRQgWSRAIlBIsiJIpdiwYcOOz/svKSKQQK/3E+jxeJOUCP2AQFBAIBBIEoRKATEAysBcQ0J7r9gopWmni0s9QwFKitpf0+J6uwKBbvebpIB0PQglKd/v1z9F0javFTfrelIKah1s2LDgAhs2bJTS/PLxGz9E7b1SSlNrdz4fecxs2LBhY3fc2eY1GxJa61obxjSrtZOwLBe9T+SwIIcVEmrtam1Om7395UQSEQoRId7vcEjbts2Ym6Yx3mbV2Khj27ZRx7adv57MOzu7k+LjM3wi+u/AbSRFSo6ph6fnnvD+XTFXhQK/x8dRLYpBO8kcRQ3gU1yF/0y0WzpMxWInyS3jUETrlhmdl09akMZ0QVkgSPM0G9rmXh4en5+e4cX+WJQ/OAKsvkA8PZeHl7lJHjbycW93c3tL7WyMRKQEx0aMAG4pI3f3DgUzR7tX40ODdmC4NpZhNIDRYsBaHL/aPWLnfHP8VUwk4us4pi9rNJGIMRI2BTsnW0PROW+NPwXoI4VSRiuMyZG4dRLCzdZgZCCZakL8k1JRDaDdOg8DmvANfPj00YLxCTJMGLjYGYj00wawkzI1MamEsUgbrv5IvXPBTMHBxjARVRcWWWu18i/OzClYFMlkOTxE0OENU8CGctLGRomoCBU11UJqj39hegYsCk2Ww+cQQUfH0pBx3mAUGdXxfSkrRVA0yHL4HDJolMM8b11REUoqykAbGmQ5CBSkiJDWnXCglPpH4c1ym51RX1VpsC4z/duP7xZ1emZdlTFYnyGFWy8DnqX1NZd2pamhUQmzuvz75y8lNKyS5VihlWzJExSd2Nze2ULY2tnW1dOtjW5Vvf19QqJq1UZr06WglSxZZ7tN9AQDYjse7x/c3t0+aQBurqUESSmHW3zsiPXxh/8T7h/h/kP/+nn3AtatkNfNkjIAoEKWg75uhrJukzflUpfSKK2QUhv6uh3avoG+zyXGGPnMrHyGLAc47n0j9H0LCJ2U+alpa+ZTEAgp+1YY9k0HEVFhylezgEZahyxI2PZdqqkp1lpQLt2EK2+ghEGGvIF/3vIC8qaXkLfxzxt5563c82b+eTv/c9N/JS/g3Mz/3M79fwMF",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.startup-screen-v1.4.12/org.mono.startup-screen-1.4.12.mono-plugin",
-      "sha256": "ba72e3518dc014762587d48b82fcff9840a19e3ded1977a1197273a29f82d18b",
-      "size": 118943
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.startup-screen-v1.0.0/org.mono.startup-screen-1.0.0.mono-plugin",
+      "sha256": "8d80dffd9a0d003d8c309693dc873372c9a95fe723e53cc4cfd97c59797478c9",
+      "size": 128285
     },
     {
       "id": "org.mono.stem-separation",
       "name": "人声 / 伴奏分离",
-      "version": "2.0.16",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [
         "runtime.node.execute",
@@ -453,23 +479,24 @@
         "files.directory.open",
         "playback.read",
         "playback.control",
-        "audio.process"
+        "audio.process",
+        "runtime.ui.execute"
       ],
       "author": "Mono",
       "description": "在本机把音频分离为人声和伴奏，支持单曲和文件夹批量处理。",
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.stem-separation-v2.0.16/org.mono.stem-separation-2.0.16.mono-plugin",
-      "sha256": "2dab06d6ba6eb4e76eccdeb9d28d5cb42ee2c3c1daddcb41edbc3da208e78a1f",
-      "size": 138558,
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.stem-separation-v1.0.0/org.mono.stem-separation-1.0.0.mono-plugin",
+      "sha256": "9985933a9b7c8c254c401de3392ba1c9449294a29535396524519278c59da31c",
+      "size": 171703,
       "readmeUrl": "https://raw.githubusercontent.com/heisen16129/mono-plugin-store/f2809139343ce44516c2bd729c6814a8c13be777/plugins/stem-separation/README.md"
     },
     {
       "id": "org.mono.ui-language-ja",
       "name": "日本語",
-      "version": "1.0.6",
-      "minHostVersion": "0.1.0",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
       "permissions": [],
       "author": "Mono",
@@ -477,25 +504,27 @@
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.ui-language-ja-v1.0.6/org.mono.ui-language-ja-1.0.6.mono-plugin",
-      "sha256": "a3015651a5288362a4ba882ba55edec95f236d3a73836e821062532d59271755",
-      "size": 53723
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.ui-language-ja-v1.0.0/org.mono.ui-language-ja-1.0.0.mono-plugin",
+      "sha256": "444ffb67799c5f3f18a05c2575eccd6b06b814f56337f7de98ec3edaf546eb6d",
+      "size": 58485
     },
     {
       "id": "org.mono.whale",
       "name": "未至之境",
-      "version": "1.0.1",
-      "minHostVersion": "0.1.2",
+      "version": "1.0.0",
+      "minHostVersion": "1.0.0",
       "apiVersion": 2,
-      "permissions": [],
+      "permissions": [
+        "runtime.ui.execute"
+      ],
       "author": "stushansusu / Mono Player（主题） · 适配：Mono",
       "description": "提供「未至之境」启动动画和主题。",
       "iconWebp": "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",
       "category": "appearance-tools",
       "channel": "stable",
-      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.whale-v1.0.1/org.mono.whale-1.0.1.mono-plugin",
-      "sha256": "f67165f85a6ce8236c81468160b4acf431a651a028184ad5256ca05b9f563150",
-      "size": 6562481
+      "downloadUrl": "https://github.com/heisen16129/mono-plugin-store/releases/download/org.mono.whale-v1.0.0/org.mono.whale-1.0.0.mono-plugin",
+      "sha256": "55150b564259cd24174a315042cb33e6dd00961dd7dd17d5fceb793204cdcb15",
+      "size": 7836331
     }
   ]
 }
